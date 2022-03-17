@@ -1,6 +1,5 @@
 Welcome to the idm-business-extensions-service wiki!
 
-
 Copyright
 © 2016 SAP SE or an SAP affiliate company.  All rights reserved.
 No part of this publication may be reproduced or transmitted in any form or for any purpose without the express permission of SAP SE.  The information contained herein may be changed without prior notice.
@@ -1172,4 +1171,121 @@ The following steps are required to be performed manually:
 Changing of attribute SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]:   
 * Navigate to your Identity Store → _Identity Store Schema_ → _Attributes_ and open attribute _SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]_.
 * Choose the _Presentation_ tab. 
-* Select the _Hide input_ checkbox and save the changes.
+* Select the _Hide input_ checkbox and save the changes.  
+
+![Bild Seite 42](https://user-images.githubusercontent.com/92148547/158819078-2dbc48b3-7ed6-4e1b-b3a4-be606a5cc7ab.png)  
+**Figure 13 - Hide Encrypted Password**  
+
+Changing of attribute SAPC_IDEN_REP_USER_CATEGORY_[repository]:    
+* Navigate to your Identity Store → Identity Store Schema → Attributes and open attribute SAPC_IDEN_REP_USER_CATEGORY_[repository].
+* Choose the _Presentation_ tab.  
+* Change the presentation type to _MultiSelect_ and save the changes  
+
+
+
+![Bild Seite 43](https://user-images.githubusercontent.com/92148547/158821646-70e31b1a-36f9-4f0f-a172-5e99bf6fb61d.png)  
+**Figure 14 - Set Presentation Type MultiSelect**  
+
+
+The following jobs should be scheduled to run on a frequent basis:  
+* _SAPC AS ABAP – Update Job_: Depending on what changes are to be synchronized it is recommended to run the job every time there is changes in authorization objects expected (for example after role transport). If changes made to identities on the ABAP system itself need to be synchronized to SAP IDM, it is recommended to run the job more frequent (for example every night).   
+* _SAPC AS ABAP - Read Authorization Details_: It is recommended to be executed after every run of the update job.   
+* _SAPC AS ABAP - Last Logon / Creation_: Due to the importance of the synchronization of the lock state and its relatively low system load, it is recommended to run this job also during business hours (for example. every 2 hours).
+
+It is mandatory to schedule those jobs for every repository. Follow the instructions:  
+1. Open the IDM _Administration and Monitoring Interface_ on http(s)://[host]:[port]/idm/admin.
+2. Go to tab _System Configuration_.
+3. In the left hand pane select _Repositories_ and select the repository to schedule the job for from the upper table.
+4. In the lower section of the page select the tabs _Jobs_ and chose the job to be scheduled.
+5. Select a scheduling rule from the _Schedule Rule_ drop down menu that is set to On _Demand_ by default.
+6. Save the setting and repeat it for other jobs and repositories.
+
+![Bild Seite 44-1](https://user-images.githubusercontent.com/92148547/158825355-4d8deb4b-6342-460f-adc2-f1389a3c6026.jpg)  
+**Figure 15 - Scheduling of Repository**  
+
+## 5.3 Connecting an SAP AS Java System
+### 5.3.1 General Information
+
+The connectivity to an SAP AS Java system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f9/0d3de3dc0f47c6bbcc17c4e83f27f7/content.htm   
+  
+The subsequent sections in this guide contains detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.   
+Please make yourself familiar with the restrictions that apply to all connectors and to SAP AS Java connector only.   
+Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm   
+Restrictions for SAP AS Java System Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e1/8645dd31a44bdd95b0148cab621415/content.htm    
+
+### 5.2.3 Preparation Steps  
+To connect to an AS Java system, you need a technical user that is used to establish the connection. This technical user should only have the necessary authorizations in the back-end system. As of AS Java Release 6.40, the appropriate authorizations are provided with the UME action _UME.Spml_Write_Action_. There is also an action called _UME.Spml_Read_Action_ for read-only access. Prior to Release 6.40, the action to use is _MANAGE_ALL_COMPANIES_.  
+
+#### Procedure  
+Creating the service user:   
+1. In the UME (User Management Engine) of the AS Java, create a new role. Select _Role_ → _Create Role_.
+2. Select a name for your new role (for example, **Z_IDM_CONNECT**).
+3. Go to the _Assigned Actions_ tab.
+4. Search for *spml*.
+5. Select _Spml_Write_Action_ and _Spml_Read_Action_, and choose _Add_.
+6. Choose _Save_.
+7. In the UME, create a new user. Select _User_ → _Create User_.
+8. Enter a name, password, and e-mail address.
+9. Set the _Security Policy_ to _Technical User_.
+10. Go to the _Assigned Roles_ tab and assign your role that you created in step 2.
+11. Choose _Save_.   
+
+### 5.3.3 Creating the SAP AS Java Repository  
+Before connecting an SAP AS Java system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm    
+
+#### Procedure
+1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
+2. Make sure _Repositories_ is selected in the left hand pane of the screen.
+3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
+![Bild Seite 45-1](https://user-images.githubusercontent.com/101656115/158847421-b21a55d8-9637-4ae9-b901-5d4eb316d8e1.png)   
+**Figure 16 - Create SAP AS Java Repository**  
+4. Select _SAPC_ASJavaDB_ from the selection menu in the popup window. Enter a name and a description for the repository to be created.   
+![Bild Seite 45-2](https://user-images.githubusercontent.com/101656115/158848105-391bae04-287e-4aba-b690-e62d8fc538dc.png)  
+**Figure 17 - Define SAP AS Java Repository**  
+5. Click _OK_.
+6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):      
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f5/b72224836b41d19a70d99adf498cac/content.htm    
+7. Maintain additional (RDS specific) information as described in the table below:     
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Name</td>
+<td>Current Value</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;MX_REQ_PRIV_NOMASTER_TASK</td>
+<td>SAPC No Master Process</td>
+<td>Process that will be called if the account privilege is missing on an identity. The default process will assign the missing account privilege automatically and thus trigger the creation of the user after an assignment has been added. Remove the process if that is not wanted.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_PRODUCTIVE</td>
+<td>&nbsp;[TRUE (Checkbox - True)]</td>
+<td>Enable if repository should be active in the system (for instance to be displayed in forms: <em>Reset Password, Enable/Disable Identity</em>)</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_DISPLAYNAME</td>
+<td>&nbsp;</td>
+<td>Display name of the repository, used in user interfaces for end users.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_FILTER_*</td>
+<td>&nbsp;</td>
+<td>
+<p>Those constants can be used to filter objects to be read. If for example only Z_* roles should be read a filter value for SAPC_LOAD_FILTER_ROLE would be &ldquo;where uniquename like 'Z_%'&rdquo;<br /> Can also be used like blacklist, if for examples test users shall not be loaded the filter value for SAPC_LOAD_FILTER_USER would be &ldquo;where logonuid not like 'TMP_%' or logonuid not like 'Z_TEST%'&rdquo;&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>!!!<br />Depending on your database type and the way you loaded your data into SAP IDM please be aware of lowercase / uppercase during filtering and adapt your filter accordingly.&nbsp;&nbsp;</p>
+<p>!!!</p>
+</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_SKIP_CHANGES_FROM_BE</td>
+<td>&nbsp;TRUE</td>
+<td>This flag is used to control whether the update load job is loading changes on user from the connected systems (false). If it is true (default), only roles, profiles and additional user information will be read from the SAP AS Java system. If it is false, also changes on attributes and role or profile assignments will by synchronized back into SAP IDM.</td>
+</tr>
+</tbody>
+</table>  
+
+### 5.3.4 Repository Jobs for SAP AS Java  
