@@ -82,7 +82,7 @@ SAP and other SAP products and services mentioned herein as well as their respec
 
 ***
 
-HIER KOMMT DAS INHALTSVERZEICHNIS HIN!
+
 
 ***
 
@@ -1288,4 +1288,36 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f5/b72224836b41d19a70d99adf49
 </tbody>
 </table>  
 
-### 5.3.4 Repository Jobs for SAP AS Java  
+### 5.3.4 Repository Jobs for SAP AS Java   
+In the following section the repository type jobs are described in the order that they are supposed to be executed.  
+* _SAPC AS Java (Database) - Connection Test_: This job will check the connection to the system to be connected.  
+* _SAPC AS Java (Database) – Initial Load_: This job synchronizes the information between the system to be connected and SAP IDM. Additionally it will create system specific attributes and objects.  
+* _SAPC AS Java (Database) – Update Job_: This job will read updated information from the SAP AS Java system to SAP IDM. This can be roles and groups but also changes on the identities. Using the repository constant _SAPC_LOAD_SKIP_CHANGES_FROM_BE_ it can be defined whether changes on the identities should be synchronized back from the connected SAP AS Java system to SAP IDM.  
+* _SAPC AS Java (Database) – Reconciliation Report_: This job compares the data in SAP IDM and the given backend system and creates an HTML based report showing the differences.  
+* _SAPC AS Java (Database) – Reset Delta_: This job resets the SAP IDM internal delta key information for the given backend system. It might be required after job failures occurred (for further information see chapter 5.1.3 - UpdateLoadJob).  
+
+It is recommended to execute the jobs from the administration interface (http(s)://[host]:[port]/idm/admin) as described in the following:  
+1. Select the tab _System Configuration_.
+2. Assure the item _Repositories_ is selected in the left pane.
+3. Select the repository the job is to be executed for from the table in the upper middle section.
+4. Select the tab _Jobs_ from the lower middle section.
+5. Select the job you want to execute and click on the button Run now
+6. Check the job log after the job has been executed. Use the _Details_ button to see the messages in the log after selecting it from the table in the lower middle section.   
+![Bild Seite 47](https://user-images.githubusercontent.com/101656115/158850583-92d64c47-1b1b-45bf-a7d7-e2f4c160a275.png)   
+**Figure 18 - Execute Repository Job in Admin UI**  
+
+### 5.3.5 Post Load Configuration Steps   
+#### Manual Configuration of System Specific Attributes  
+The following steps are required to be performed manually:  
+Changing of attribute SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]:   
+* Navigate to your Identity Store → _Identity Store Schema_ → _Attributes_ and open attribute SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository].  
+* Choose the _Presentation_ tab.  
+* Select the _Hide input_ checkbox and save the changes.     
+![Bild Seite 48-1](https://user-images.githubusercontent.com/101656115/158851335-02e8d068-7469-4520-abe2-45f0dffdcbf8.png)   
+**Figure 19 - Hide Encrypted Password**  
+
+The following jobs should be scheduled to run on a frequent basis:  
+* _SAPC AS Java (Database) – Update Job_     
+
+It is mandatory to schedule those jobs for every repository. Follow the instructions:  
+
