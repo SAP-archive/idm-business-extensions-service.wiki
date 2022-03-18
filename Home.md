@@ -1834,3 +1834,54 @@ sapc_recon_%$REP.$NAME%_*</td>
 </table>   
 
 
+***
+
+# 6 Approval Configuration  
+Details about the handling of approval workflows of the SAP IDM product can be found at:    
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/aa/8d53c32c224b0e8fb0d8ad028cf629/frameset.htm   
+
+## 6.1 Approval Workflows of IDM RDS Package  
+The following default approval workflows are available as part of the IDM RDS Package (contained in package _com.sap.rds.idm.approval_):   
+* 1 step – Manager Approval
+* 2 step – Manager and Role Approver Approval 
+* 2 step – Manager and Role Member Approval
+* 3 step – Manager and Role Approver and Role Member Approval    
+
+The role approver scenario is typically used for cases where you have responsible persons configured (owner of the role or privilege in SAP IDM) that should approve the assignments.   
+The role member scenario can be used in a flexible way for use cases such as:    
+* All members of the security or compliance department  
+* Certain special members of the IT department
+
+The role member scenario is limited to one dedicated role that has to be configured in package constant _SAPC_APPROVAL_ROLE_.    
+Each approval step has a default escalation route defined.   
+The IDM RDS approval workflows are using the standard IDM mail templates for approval related E-Mails.   
+
+## 6.2 Required Master Data for Approval Workflows
+In the table below you can find an overview about the required SAP IDM master data for each approval step:   
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Approval Step</td>
+<td>Master Data</td>
+</tr>
+<tr>
+<td>&nbsp;Manager Approval</td>
+<td>All users that are maintained as manager (attribute <em>MX_MANAGER</em>) of the respective user</td>
+</tr>
+<tr>
+<td>&nbsp;Role Approver Approval</td>
+<td>All users that are configured as approvers (attribute <em>MX_APPROVERS</em>) of the respective privilege or role</td>
+</tr>
+<tr>
+<td>&nbsp;Role Member Approval</td>
+<td>All user members assigned to the role which is configured in package constant <em>SAPC_APPROVAL_ROLE</em></td>
+</tr>
+<tr>
+<td>&nbsp;Escalation Approval for each above step</td>
+<td>All user members assigned to role <em>SAPC_IDM_ESCALATION_APPROVERS</em></td>
+</tr>
+</tbody>
+</table>   
+
+## 6.3 Enable Approval Workflow   
+To enable the approval workflow for a given privilege or business role you have to perform the following steps:   
