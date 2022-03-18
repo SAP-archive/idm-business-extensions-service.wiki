@@ -2276,3 +2276,286 @@ SAPC_REQ_TRIGGER_MASS_CHANGE_ACTIVITY;[GUID of custom Job];;[DisplayName of cust
 ![Bild Seite 78-3](https://user-images.githubusercontent.com/101656115/159016979-216cb107-23e5-4b11-9523-20d98cac541f.png)  
 **Figure 39 - Upload Value Help for Custom Mass Administration Job**   
 
+  * c.) Check the request object, for the upload executed in step b and wait until it is in state IDLE.   
+
+![Bild Seite 79-1](https://user-images.githubusercontent.com/101656115/159017934-87055e6f-520d-4d1a-b771-a33c85c5a376.png)   
+**Figure 40 - Request of Creation of a Custom Mass Administration Job**
+
+3. The created mass administration activity can be tested by creating a SAPC Request Object and selecting the job created above.     
+![Bild Seite 79-2](https://user-images.githubusercontent.com/101656115/159018163-2d45c2f3-a89e-4de2-b8ff-782d8bbc573c.png)  
+**Figure 41 - Test Custom Mass Administration Job**   
+
+
+![Bild Seite 79-3](https://user-images.githubusercontent.com/101656115/159018308-144946e2-4a3f-48b1-b0ec-8a1d5493a781.png)   
+**Figure 42 - Check Result of Custom Mass Administration Job**
+
+
+
+***
+
+
+# 9 Rule Engine  
+The rule engine provides functionality to create as many ready to use dynamic groups by csv file upload at one time as required by business.  
+
+**The upload file contains**   
+* A group identifier,
+* A set of rules (without a limitation on the number of rules per dynamic group),
+* The business roles and privileges that are supposed to be assigned to the users matching the defined rules.
+
+## 9.1 Initialization of the Rule Engine   
+In order to use the rule engine, it is required to perform the following steps    
+
+### 9.1.1 Package import
+Import the package com.sap.rds.idm.rule.engine.v#.#.idmpck into the IdM system.   
+
+### 9.1.2 Configuration   
+Execute the job _SAPC Initialize Rule Engine_ of package _com.sap.idm.rds.rule.engine_ in order to get the rule upload job available as mass administration job.   
+
+![Bild Seite 80-1](https://user-images.githubusercontent.com/101656115/159019200-1f680869-7ba0-4625-8c33-ab899b96f75e.png)  
+
+
+### 9.1.3 The upload file   
+The upload file consists of 5 attributes, separated by semicolon. Those are:   
+* **RULEID**: the name of the rule, which will later be part of the name of the dynamic group and the according group role, for example COSTCENTER:002231   
+* **CONDITION**: a pipe separated list of conditions of format [attrname]=[attrvalue], e.g. MX_COSTCENTER=002231| MX_FS_EMPLOYMENT_STATUS_ID=3  
+For negative conditions an ! can be used as in !MX_DISABLED or !MX_FIRSTNAME=Frank
+* **ROLENAME**: a pipe separated list of MSKEYVALUES of roles that should be assigned to the users matching the conditions; those will be member of the role generated for the dynamic group
+* **PRIVNAME**: a pipe separated list of MSKEYVALUES of privileges that should be assigned to the users matching the conditions; those will be member of the role generated for the dynamic group
+* **OWNERMSKEYVALUE**: The MSKEYVALUE of the future owner of the dynamic group; if no MSKEYVALUE is provided, the person performing the rule file upload will become the owner  
+
+An example file is delivered as part of the template files coming with the IDM Business Extensions Service.   
+
+
+### 9.1.4 Execution of Rule Upload  
+In order to upload the rule file, execute a mass administration job as described in the previous section and select the job _SAPC Rule Engine – Upload Rules_.   
+
+![Bild Seite 81](https://user-images.githubusercontent.com/101656115/159020449-2eff436b-fd09-4127-9df2-ef87a544a618.png)    
+
+
+***
+
+
+# 10 Transport   
+Details about the transport of SAP IDM configurations from the DEVELOPMENT system to the CONSOLIDATION system and finally to the PRODUCTION system can be found in the standard documentation:      
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/6a/4a929e683b496fbadd0307d8a6286b/content.htm?frameset=/en/d2/322e5c6b784e8ca315a8d7cbc1bc5d/frameset.htm     
+
+## 10.1 Considerations Regarding System Specific Attributes
+The IDM RDS package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
+When you want to export your Identity Store schema and import it into another SAP IDM system you have to consider the system specific attributes. If those attributes differ between the SAP IDM systems you should perform a manual cleanup / correction of the SAP IDM export file(s) and remove all the attributes that should not be part of the export / import process. The main reason for this manual interaction is that currently it is not possible to limit the export to certain attributes only.   
+It is recommended to import the package _com.sap.rds.idm.forms.systemspecific_ directly into each SAP IDM system. This package is usually not transported but directly imported. After the import you perform a manual configuration of the required attributes per each landscape.   
+
+# 11 Appendix
+## 11.1 Overview of System Specific Attributes  
+### 11.1.1 System Specific Attributes for SAP AS ABAP  
+<table>
+<tbody>
+<tr style="height: 23px;">
+<td style="height: 23px;">&nbsp;Attribute</td>
+<td style="height: 23px;">Description</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">&nbsp;ACCOUNT%$rep$NAME%</td>
+<td style="height: 23px;">Account Attribute</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_ENCRYPTED_PASSWORD_%$rep$NAME%</td>
+<td style="height: 23px;">Encrypted Password</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_PASSWORD_DISABLED_%$rep$NAME%</td>
+<td style="height: 23px;">Password Disabled Status</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_VALIDFROM_%$rep$NAME%</td>
+<td style="height: 23px;">Valid From</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_VALIDTO_%$rep$NAME%</td>
+<td style="height: 23px;">Valid To</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_DISABLED_%$rep$NAME%</td>
+<td style="height: 23px;">Disabled Status</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LOCKED_WRONG_LOGON_%$rep$NAME%</td>
+<td style="height: 23px;">Locked by Wrong Logon Attempts</td>
+</tr>
+<tr style="height: 23.5px;">
+<td style="height: 23.5px;">SAPC_IDEN_REP_ADMIN_UNIT_%$rep$NAME%</td>
+<td style="height: 23.5px;">User Group</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LASTMODDATE_%$rep$NAME%</td>
+<td style="height: 23px;">Last Modification Date</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LASTMODTIME_%$rep$NAME%</td>
+<td style="height: 23px;">Last Modification Time</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LASTMODIFIER_%$rep$NAME%</td>
+<td style="height: 23px;">Last Modifier</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LASTLOGON_DATETIME_%$rep$NAME%</td>
+<td style="height: 23px;">Last Logon Date &amp; Time</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_CREATED_BY_%$rep$NAME%</td>
+<td style="height: 23px;">Created By</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_CREATION_DATE_%$rep$NAME%</td>
+<td style="height: 23px;">Creation Date</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_TYPE_%$rep$NAME%</td>
+<td style="height: 23px;">License Type</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_COUNTRY_SURCHARGE_%$rep$NAME%</td>
+<td style="height: 23px;">License Country Surcharge</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_SPEC_VERS_%$rep$NAME%</td>
+<td style="height: 23px;">License Special Version</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_SAPSYSTEM_%$rep$NAME%</td>
+<td style="height: 23px;">License Chargeable user in SAP System</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_CLIENT_%$rep$NAME%</td>
+<td style="height: 23px;">License Client</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_LICENSE_NAME_%$rep$NAME%</td>
+<td style="height: 23px;">License Name</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_START_MENU_%$rep$NAME%</td>
+<td style="height: 23px;">Start Menu</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_USER_CATEGORY_%$rep$NAME%</td>
+<td style="height: 23px;">User Group (multi-value)</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_PARAMETER_%$rep$NAME%</td>
+<td style="height: 23px;">User Parameter</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 23px;">SAPC_IDEN_REP_PRINTERSETTINGS_SPLD_%$rep$NAME%</td>
+<td style="height: 23px;">Printer Settings</td>
+</tr>
+</tbody>
+</table>  
+
+### 11.1.2 System Specific Attributes for SAP AS Java  
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Attribute</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;ACCOUNT%$rep$NAME%</td>
+<td>Account Attribute</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_ENCRYPTED_PASSWORD_%$rep$NAME%</td>
+<td>Encrypted Password</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_PASSWORD_DISABLED_%$rep$NAME%</td>
+<td>Password Disabled Status</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDFROM_%$rep$NAME%</td>
+<td>Valid From&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDTO_%$rep$NAME%</td>
+<td>Valid To</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_DISABLED_%$rep$NAME%</td>
+<td>Disabled Status</td>
+</tr>
+</tbody>
+</table>  
+
+### 11.13 System Specific Attributes for SAP HANA   
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Attribute</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;ACCOUNT%$rep$NAME%</td>
+<td>Account Attribute</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_ENCRYPTED_PASSWORD_%$rep$NAME%</td>
+<td>Encrypted Password</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_PASSWORD_DISABLED_%$rep$NAME%</td>
+<td>Password Disabled Status</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDFROM_%$rep$NAME%</td>
+<td>Valid From&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDTO_%$rep$NAME%</td>
+<td>Valid To</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_DISABLED_%$rep$NAME%</td>
+<td>Disabled Status</td>
+</tr>
+<tr>
+<td>SAPC_IDEN_REP_HANA_PARAMETERS_%$rep.$NAME%</td>
+<td>HANA Parameters</td>
+</tr>
+</tbody>
+</table>  
+
+### 11.1.4 System Specific Attributes for AD / LDS
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Attribute</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;ACCOUNT%$rep$NAME%</td>
+<td>Account Attribute</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_ENCRYPTED_PASSWORD_%$rep$NAME%</td>
+<td>Encrypted Password</td>
+</tr>
+<tr>
+<td>SAPC_IDEN_REP_PASSWORD_NOTREQUIRED_%$rep$NAME%</td>
+<td>Password Disabled Status</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDFROM_%$rep$NAME%</td>
+<td>Valid From&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_VALIDTO_%$rep$NAME%</td>
+<td>Valid To</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_DISABLED_%$rep$NAME%</td>
+<td>Disabled Status</td>
+</tr>
+</tbody>
+</table>   
+
