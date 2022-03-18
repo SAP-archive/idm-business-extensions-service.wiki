@@ -1373,6 +1373,93 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e7/5973d32b174ed7a2107dd5c680
 
 **Procedure**   
 
+Creating the service user:   
+1. Open the SAP HANA Studio with a user who has the privileges for the SQL command below.
+2. Run the following SQL commands (example):     
+CREATE USER [name of technical user] PASSWORD [password];   
+ALTER USER [name of technical user] DISABLE PASSWORD LIFETIME;    
+GRANT MONITORING TO [name of technical user];    
+GRANT ROLE ADMIN TO [name of technical user];    
+GRANT USER ADMIN TO [name of technical user];    
+GRANT EXECUTE ON GRANT_ACTIVATED_ROLE TO [name of technical user];    
+GRANT EXECUTE ON REVOKE_ACTIVATED_ROLE TO [name of technical user];    
+GRANT EXECUTE ON GRANT_APPLICATION_PRIVILEGE TO [name of technical user];    
+GRANT EXECUTE ON REVOKE_APPLICATION_PRIVILEGE TO [name of technical user];    
+
+### 5.4.3 Creating the SAP HANA Repository  
+Before connecting an SAP HANA system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm?frameset=/en/e1/312e41e4a34f09a43924c49ca30ea6/frameset.htm    
+**Procedure**   
+1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
+2. Make sure _Repositories_ is selected in the left hand pane of the screen.
+3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
+
+![Bild Seite 51-1](https://user-images.githubusercontent.com/101656115/158965047-05112b5f-377a-4aed-b665-d08e03e3e0fe.png)  
+**Figure 21 - Create SAP HANA Repository**  
+
+4. Select _SAPC_SAPHANA_ from the selection menu in the popup window. Enter a name (length limitation of 6 characters when using Oracle as database) and a description for the repository to be created.  
+
+![Bild Seite 51-2](https://user-images.githubusercontent.com/101656115/158965206-df566841-6f22-4e05-994b-7f7274d9b192.png)  
+**Figure 22 - Define SAP HANA Repository**  
+
+5. Click _OK_.  
+6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that are required to be maintained are described here (sections about repository constants):       
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/04/7fbe4916174a25b59e694d00555760/content.htm?frameset=/en/f5/b72224836b41d19a70d99adf498cac/frameset.htm     
 
 
+* ![Ausrufezeichen](https://user-images.githubusercontent.com/101656115/158965343-929396f9-4f8e-4f39-aced-4629c70c8692.png)  
+Please make sure to enter the user name (in SAP IDM configuration) to be used for the connection to the SAP HANA system in the same syntax (such as lower and uppercase) as created in the SAP HANA system.   
 
+7. Maintain additional (RDS specific) information as described in the table below:  
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Name</td>
+<td>Current Value</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;MX_REQ_PRIV_NOMASTER_TASK</td>
+<td>SAPC No Master Process</td>
+<td>Process that will be called if the account privilege is missing on an identity. The default process will assign the missing account privilege automatically and thus trigger the creation of the user after an assignment has been added. Remove the process if that is not wanted.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_PRODUCTIVE</td>
+<td>&nbsp;True [Checkbox]</td>
+<td>Enable if repository should be active in the system (for instance to be displayed in forms: <em>Reset Password, Enable/Disable Identity</em>)</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_DISPLAYNAME</td>
+<td>&nbsp;</td>
+<td>Display name of the repository, used in user interfaces for end users.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_FILTER_*</td>
+<td>&nbsp;</td>
+<td>Those constants can be used to filter objects to be read. If for example only Z_* SAP HANA roles should be read a filter value for SAPC_LOAD_FILTER_HANAROLE would be &ldquo;where ROLE_NAME like 'Z_%'&rdquo;<br /> Can also be used like blacklist, if for examples test users shall not be loaded the filter value for SAPC_LOAD_FILTER_USERS would be &ldquo;where USER_NAME not like 'TMP_%' or USER_NAME not like 'Z_TEST%'&rdquo; It is also possible to filter SAP HANA application and system privileges by using SAPC_LOAD_FILTER_APPPRIV or SAPC_LOAD_FILTER_SYSTEMPRIV.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_SKIP_CHANGES_FROM_BE</td>
+<td>&nbsp;True [Checkbox]</td>
+<td>This flag is used to control whether the update load job is loading changes on user from the connected systems (false). If it is true (default), only roles, profiles and additional user information will be read from the SAP AS Java system. If it is false, also changes on attributes and role or profile assignments will by synchronized back into SAP IDM.</td>
+</tr>
+</tbody>
+</table>    
+
+### 5.4.4 Repository Jobs for SAP HANA   
+In the following section the repository type jobs are described in the order that they are supposed to be executed.     
+* _SAPC HANA - Connection Test_: This job will check the connection to the system to be connected.  
+* _SAPC HANA – Initial Load_: This job synchronizes the information between the system to be connected and SAP IDM. Additionally it will create system specific attributes and objects.  
+* _SAPC HANA – Update Job_: This job will read updated information from the SAP HANA system to SAP IDM. This can be roles, system privileges and application privileges but also changes on the identities. Using the repository constant _SAPC_LOAD_SKIP_CHANGES_FROM_BE_ it can be defined whether changes on the identities should be synchronized back from the connected SAP HANA system to SAP IDM.  
+* _SAPC HANA – Reconciliation Report_: This job compares the data in SAP IDM and the given backend system and creates an HTML based report showing the differences.  
+* _SAPC HANA – Reset Delta_: This job resets the SAP IDM internal delta key information for the given backend system.  
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158966499-700d180c-1b74-4978-bdee-8846bc81c908.png)  
+The handling of the filters by using the repository constants _SAPC_LOAD_FILTER_*_ in jobs _SAPC HANA – Initial Load_ and _SAPC HANA – Update Job_ is different to the same jobs for SAP AS ABAP, SAP AS JAVA and Microsoft  ADS. The HANA jobs consider the filters already during the reading of all data from the backend system (as part of the SOURCE SQL statements of the jobs).   
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158966499-700d180c-1b74-4978-bdee-8846bc81c908.png)  
+Please be aware of the fact that certain HANA user parameters are treated as special user parameters and synchronized with the respective SAP IDM attributes directly (such as E-Mail being synchronized with _MX_MAIL_PRIMARY_). All other HANA user parameters are synchronized to the global and / or system specific attributes for HANA user parameters (attributes _MX_USER_PARAMS_ and _SAPC_IDEN_REP_HANA_PARAMETERS_[repname]_).  
+
+### 5.4.5 Post Load Configuration Steps  
+#### Manual Configuration of System Specific Attributes
