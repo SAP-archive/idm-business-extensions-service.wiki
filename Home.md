@@ -1742,3 +1742,95 @@ If you need to remove a backend system from the SAP IDM configuration you have t
 * b.) Delete System Specific Database Tables  
   *  Delete the system specific database tables manually on your database; this usually requires involvement of your DBA (database administrator)  
   *  An overview about the respective system specific database tables is provided in the table below.
+
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Backend System Type</td>
+<td>Table Name</td>
+<td>Comments</td>
+</tr>
+<tr>
+<td>SAP AS ABAP</td>
+<td>
+<p>&nbsp;sapc_%$REP.$NAME%_AGR_1252</p>
+<p>sapc_%$REP.$NAME%_AGR_AGRS</p>
+<p>sapc_%$REP.$NAME%_AGR_DEFINE</p>
+<p>sapc_%$REP.$NAME%_company</p>
+<p>sapc_%$REP.$NAME%_profile</p>
+<p>sapc_%$REP.$NAME%_profileAssign</p>
+<p>sapc_%$REP.$NAME%_role</p>
+<p>sapc_%$REP.$NAME%_roleAssign</p>
+<p>sapc_%$REP.$NAME%_TSAD2</p>
+<p>sapc_%$REP.$NAME%_TSAD2T</p>
+<p>sapc_%$REP.$NAME%_TSAD3</p>
+<p>sapc_%$REP.$NAME%_TSAD3T</p>
+<p>sapc_%$REP.$NAME%_TSAD4</p>
+<p>sapc_%$REP.$NAME%_TSAD5</p>
+<p>sapc_%$REP.$NAME%_TSAD5T</p>
+<p>sapc_%$REP.$NAME%_TSP03</p>
+<p>sapc_%$REP.$NAME%_TUTYPNOW</p>
+<p>sapc_%$REP.$NAME%_user</p>
+<p>sapc_%$REP.$NAME%_userGroups</p>
+<p>sapc_%$REP.$NAME%_userParameter</p>
+<p>sapc_%$REP.$NAME%_usgrp</p>
+<p>sapc_%$REP.$NAME%_usgrpt</p>
+<p>sapc_%$REP.$NAME%_USHIST</p>
+<p>sapc_%$REP.$NAME%_USR02</p>
+<p>sapc_recon_%$REP.$NAME%_*</p>
+</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>SAP AS JAVA</td>
+<td>&nbsp;
+<p>sapc_%$REP.$NAME%_user</p>
+<p>sapc_%$REP.$NAME%_role</p>
+<p>sapc_%$REP.$NAME%_group</p>
+<p>sapc_%$REP.$NAME%_roleAssign</p>
+<p>sapc_%$REP.$NAME%_groupAssign</p>
+<p>sapc_%$REP.$NAME%_check</p>
+sapc_recon_%$REP.$NAME%_*</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>SAP AS HANA</td>
+<td>&nbsp;
+<p>sapc_%$REP.$NAME%_check</p>
+<p>sapc_%$REP.$NAME%_features</p>
+<p>sapc_%$REP.$NAME%_users</p>
+<p>sapc_%$REP.$NAME%_roles</p>
+<p>sapc_%$REP.$NAME%_applprivs</p>
+<p>sapc_%$REP.$NAME%_systemprivileges</p>
+<p>sapc_%$REP.$NAME%_usersroles</p>
+<p>sapc_%$REP.$NAME%_userssystemprivs</p>
+<p>sapc_%$REP.$NAME%_usersappprivs</p>
+<p>sapc_%$REP.$NAME%_usersParams</p>
+<p>sapc_%$REP.$NAME%_samlproviders</p>
+<p>sapc_%$REP.$NAME%_usersSaml</p>
+<p>sapc_%$REP.$NAME%_usersX509</p>
+<p>sapc_recon_%$REP.$NAME%_*</p>
+</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>MS Active Directory / LDS</td>
+<td>&nbsp;
+<p>sapc_%$REP.$NAME%_check</p>
+<p>sapc_%$REP.$NAME%_entryParents</p>
+<p>sapc_%$REP.$NAME%_group</p>
+<p>sapc_%$REP.$NAME%_groupAssign</p>
+<p>sapc_%$REP.$NAME%_user</p>
+<p>sapc_%$REP.$NAME%_check</p>
+<p>sapc_%$REP.$NAME%_entryParents</p>
+<p>sapc_%$REP.$NAME%_group</p>
+<p>sapc_%$REP.$NAME%_groupAssign</p>
+<p>sapc_%$REP.$NAME%_user</p>
+sapc_recon_%$REP.$NAME%_*</td>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>   
+
+
