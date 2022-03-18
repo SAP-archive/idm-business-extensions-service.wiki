@@ -1623,3 +1623,42 @@ It is recommended to execute the jobs from the administration interface (http(s)
 #### Manual Configuration of System Specific Attributes   
 The following steps are required to be performed manually:
 
+Changing of attribute SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]:  
+* Navigate to your Identity Store → _Identity Store Schema_ → _Attributes_ and open attribute SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository].  
+* Choose the _Presentation_ tab.  
+* Select the _Hide input_ checkbox and save the changes.  
+
+![Bild Seite 59](https://user-images.githubusercontent.com/101656115/158981076-bb34c63e-4255-41fb-b3a4-7d4914f6b8e6.png)   
+**Figure 28 - Hide Encrypted Password**  
+
+The following jobs should be scheduled to run on a frequent basis:  
+* _SAPC LDAP (ADS) – Update Job_: Depending on what changes are to be synchronized it is recommended to run the job every time there is changes to groups. If changes made to identities on the LDAP system itself need to be synchronized to SAP IDM, it is recommended to run the job more frequent (for example every night).  
+
+It is mandatory to schedule those jobs for every repository. Follow the instructions:
+1. Open the _IDM Administration and Monitoring Interface_ on http(s)://[host]:[port]/idm/admin.
+2. Go to tab _System Configuration_.
+3. In the left hand pane select _Repositories_ and select the repository to schedule the job for from the upper table. 
+4. In the lower section of the page select the tabs _Jobs_ and chose the job to be scheduled.
+5. Select a scheduling rule from the _Schedule Rule_ drop down menu that is set to _On Demand_ by default.
+6. Save the setting and repeat it for other jobs and repositories   
+
+![Bild Seite 60](https://user-images.githubusercontent.com/101656115/158992316-c44b9d8f-3daa-4388-9e49-b452849c31e1.png)  
+**Figure 29 - Scheduling of Repository Job**  
+
+## 5.7	Post System Connection Steps
+### 5.7.1 UI Forms for System Specific Attributes  
+
+System specific attributes are created by the initial load jobs for the different repository types. Thus, system specific attributes only exist after a system got connected to IdM and the Initial Load Job has been executed successfully. In order to make system specific attributes visible and allow modifications to those that can be changed, a manual configuration of the according UI forms is required. The RDS configuration package _com.sap.rds.idm.forms.systemspecific_ contains templates for those forms that should be used.   
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158992520-08ec8a04-6ca0-48cd-840d-0a4dfcecd70f.png)  
+It is necessary to check out that package in order to modify the configuration of it. Thus it is recommended to import the package _com.sap.rds.idm.forms.systemspecific_ as a new package in the folder where the packages owned by the customer are stored.   
+
+![Bild Seite 60-2](https://user-images.githubusercontent.com/101656115/158992675-20a8ba18-71f5-427c-9121-39d18a5c3510.png)  
+**Figure 30 - Import as new package**   
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158992520-08ec8a04-6ca0-48cd-840d-0a4dfcecd70f.png)   
+In most cases the connected systems to an SAP IDM system vary between the different environments; the same systems should usually not be connected to multiple SAP IDM systems. This means that the system specific attributes are different between the environments. Therefore it is usually not useful to transport the system specific forms but required to maintain them on every environment directly as a customer package (by importing the template on every SAP IDM system directly).  
+
+
+The next configuration steps are necessary to enable the system-specific Web enabled tasks for the new repository. These configurations steps must be executed for each repository.
+
+
