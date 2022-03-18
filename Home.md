@@ -1884,4 +1884,17 @@ In the table below you can find an overview about the required SAP IDM master da
 </table>   
 
 ## 6.3 Enable Approval Workflow   
-To enable the approval workflow for a given privilege or business role you have to perform the following steps:   
+To enable the approval workflow for a given privilege or business role you have to perform the following steps:     
+* Start the form _Modify Privilege Details_ or _Modify Business Role_
+* Go to tab Member Events
+* Depending on your use case set the validate tasks according to your requirements   
+  *  To find the RDS workflow tasks you can search for “_approval_”
+  *  Validate Add Task
+  *  Validate Remove Task
+  *  Validate Modify Validity Task   
+
+![Bild Seite 70-1](https://user-images.githubusercontent.com/101656115/159006444-717cea36-7ef5-4a41-9c8f-a787b446ea40.png)  
+* By saving your changes the respective privilege or business role is enabled for the workflow  
+
+You can also activate the workflow on repository level so that it is inherited to all privileges of this repository. To do so please follow the steps:
+
