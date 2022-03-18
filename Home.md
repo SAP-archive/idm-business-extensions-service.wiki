@@ -2178,3 +2178,25 @@ While the status information will show messages like who started the request whe
 
 ### 8.1.2 Error Mail Template SAPC_MASS_JOB_ERROR
 
+Since the user does not get direct feedback about whether a job is running or not when creating a request object in UI, the only way to notify a user in case the job could not be executed because it is running already is to notify the user by mail. The according mail template created for that case is _SAPC_MASS_JOB_ERROR_.  
+
+![Bild Seite 76-1](https://user-images.githubusercontent.com/101656115/159012751-e3bda005-7926-4451-af39-b30b2d0c0498.png)  
+
+### 8.1.3 The Process / Workflow   
+1. Users are creating a request object in UI
+2. Process will check
+    *  a.) Job to be existent
+    *  b.) Job to be not in state running
+3. If check was negative, an error mail will be send, if not the request will be set to state preprocessing before it finally will execute the job (uRunJob()).
+4. The request state will be set to RUNNING.
+5. A new pass _Set Job State Finished_ has been added to the end of every job and will set the job state at the end of a job execution. If for example the job runs into an error, the job will determine the according request object by the job GUID and store the error messages on that request object, to make it visible in UI.   
+
+![Bild Seite 76-2](https://user-images.githubusercontent.com/101656115/159013316-886600ca-302a-4c1f-9762-fd5b0881c04c.png)  
+**Figure 34 - Mass Administration Process Flow**  
+
+![Bild Seite 77-1](https://user-images.githubusercontent.com/101656115/159013455-a5a028ca-d0f3-4723-9684-cf2763db8064.png)  
+**Figure 35 - The Mass Administration Request Objekt**
+
+## 8.2 Setting Up a Custom Mass Administration Job
+
+
