@@ -1473,3 +1473,59 @@ Changing of attribute _SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]:
 ![Bild Seite 53](https://user-images.githubusercontent.com/101656115/158968072-71c1fcab-b6bb-4294-a9a6-0297e351efbc.png)  
 **Figure 23 - Hide Encrypted Password**
 
+The following jobs should be scheduled to run on a frequent basis:  
+* _SAPC HANA– Update Job_: Depending on what changes are to be synchronized it is recommended to run the job every time there is changes in authorization objects expected (for example after role transport). If changes made to identities on the HANA system itself need to be synchronized to SAP IDM, it is recommended to run the job more frequent (for example every night).   
+
+It is mandatory to schedule those jobs for every repository. Follow the instructions:   
+1. Open the IDM Administration and Monitoring Interface on _http(s)://[host]:[port]/idm/admin_.  
+2. Go to tab _System Configuration_.  
+3. In the left hand pane select _Repositories_ and select the repository to schedule the job for from the upper table.   
+4. In the lower section of the page select the tabs _Jobs_ and chose the job to be scheduled.  
+5. Select a scheduling rule from the _Schedule Rule_ drop down menu that is set to _On Demand_ by default.  
+6. Save the setting and repeat it for other jobs and repositories.   
+
+![Bild Seite 54](https://user-images.githubusercontent.com/101656115/158971807-f6a91000-64f0-4158-903f-9241a5ba9e3d.png)   
+**Figure 24 - Scheduling of Repository Job**  
+
+## 5.5 Connecting an SAP SuccessFactors System   
+### 5.5.1 General Information    
+The connectivity to a SuccessFactors system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:    
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/bc/7c98740824425494df38ec8a428e97/content.htm?frameset=/en/93/831fcc0ff044c78a0ad718ac9472be/frameset.htm     
+ 
+The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.    
+Please make yourself familiar with the restrictions that apply to all connectors and to SuccessFactors connector only.    
+Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm    
+Restrictions for SuccessFactors System Connectors:     
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e4/0b642f525947c79bd5c3bb3b40750b/content.htm     
+
+The whole configuration for the SuccessFactors connector is based in the standard SAP IDM functionality and documentation. Therefore no additional documentation is provided within this document.    
+
+## 5.6 Connecting Microsoft Active Directory / LDS  
+### 5.6.1 General Information  
+
+The connectivity to the Microsoft Active Directory / LDS system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:     
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/84/40dc9e770340ca870b5a0986ecb25b/content.htm    
+   
+The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.    
+Please make yourself familiar with the restrictions that apply to all connectors and to LDAP connector only.    
+Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm   
+Restrictions for LDAP Connectors:   
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d2/9616b7ce014d249aff3d99f8edfedf/content.htm   
+
+
+Usage of GUID to provision data:   
+* The SAP IDM standard product is using the dn (distinguishedName) of a given object (user or group) to uniquely identify it in the Active Directory or LDS  
+  *  This has one major disadvantage: if the object is moved within the Active Directory or LDS it cannot be identified and provisioned by SAP IDM anymore  
+* The IDM RDS package connector for Active Directory and LDS supports the usage of the GUID (which remains the same for the whole lifetime of an object)  
+* Example:    
+  *  dn: cn=IDM_TEST02,OU=Users,DC=sectest,DC=mycompany,DC=com  
+  *  GUID: 91390352-3e4b-4d2c-a263-743484e60709
+      *  For provisioning based on the LDAP protocol the GUID has to be put within brackets ([91390352-3e4b-4d2c-a263-743484e60709])  
+
+### 5.6.2 Preparation Steps   
+Before you can connect a Microsoft Active Directory / LDS system to SAP Identity Management, you need a service user with administrative access to the Active Directory / LDS that is used to establish the connection.   
+
+### 5.6.3 Creating the AD / LDS Repository   
+Before connecting a Microsoft Active Directory / LDS system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm   
+
