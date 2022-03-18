@@ -2070,3 +2070,111 @@ In case the respective SAP standard script is changed and will be updated by a p
 ## 7.2 Configuration of System Specific Attributes  
 By default delivery the IDM RDS package is configured to have system specific attributes that depend on values and attribute events of global attributes.  
 This means once the global attribute value is changed in SAP IDM the respective system specific attributes are updated as well.  
+The list of supported attributes is configured in package constant _SAPC_SYSTEM_SPECIFIC_ATTRIBUTES_ of package _com.sap.rds.idm.core_. The default value of this constant is:   
+* MX_VALIDFROM;MX_VALIDTO;MX_ENCRYPTED_PASSWORD;MX_PASSWORD_DISABLED       
+
+The list of supported repositories for the eventing of the respective global attributes is configured in package constant _SAPC_REPOSITORY_TYPES_SUPPORTING_SYSTEM_SPECIFIC_ATTRIBUTES_ of package _com.sap.rds.idm.core_. The default value of this constant is:     
+* ABAP;JAVA;LDAP;SAP_IN_MEMORY_DB  
+
+By changing the respective values you can limit the eventing for certain attributes and / or repositories.   
+
+## 7.3 Presentation Types for Attributes  
+If you want to change the presentation type of an attribute automatically be the system (as part of job or task) you can use the stored procedure mxi_schema_attr_ns. This procedure supports the following presentation types to be set.     
+
+<table style="width: 138px;">
+<tbody>
+<tr>
+<td style="width: 100.96px;">&nbsp;ID</td>
+<td style="width: 34.04px;">Name</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">1</td>
+<td style="width: 34.04px;">Single Line</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">2&nbsp;</td>
+<td style="width: 34.04px;">MulitLine</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">3&nbsp;</td>
+<td style="width: 34.04px;">SingleSelect</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">4&nbsp;</td>
+<td style="width: 34.04px;">MultiSelect</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">5&nbsp;</td>
+<td style="width: 34.04px;">Boolean</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">8&nbsp;</td>
+<td style="width: 34.04px;">Referral</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">9&nbsp;</td>
+<td style="width: 34.04px;">File</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">10&nbsp;</td>
+<td style="width: 34.04px;">&nbsp;Lookup</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">12</td>
+<td style="width: 34.04px;">Radio Button</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">13</td>
+<td style="width: 34.04px;">Date</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">15</td>
+<td style="width: 34.04px;">Mail</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">16</td>
+<td style="width: 34.04px;">ObjectValueHelp</td>
+</tr>
+<tr>
+<td style="width: 100.96px;">17</td>
+<td style="width: 34.04px;">AutoContexts</td>
+</tr>
+</tbody>
+</table>   
+
+## 7.4 Attribute Value Help for Attribute
+#### SAPC_ROLE_CATEGORY_SYS_LANDSCAPE  
+
+The attribute SAPC_ROLE_CATEGORY_SYS_LANDSCAPE is used in the forms SAPC Create Business Role and SAPC Modify Business Role and allows you to map a business role to one or several landscapes (such as DEV, QA, PROD).    
+If needed you have to manually adapt the list of legal attribute values for this attribute in the SAP IDM schema.   
+
+![Bild Seite 74-1](https://user-images.githubusercontent.com/101656115/159010723-d2393afa-f846-4f72-aa91-04194b932ec4.png)  
+
+
+# 8 Mass Administration Jobs 
+In comparison to previous RDS versions, the approach of mass administration jobs has been changed.     
+The major change is, that the jobs are not executed from the administration UI (_/idm/admin_) anymore, but from the manage UI (_/idm_) as a request (entry type _SAPC Request_). The user creating the request in the UI is stored inside the request as well as the uploaded file. This adds transparency to the performed operations, as the information who made the upload is stored not only on the request object but also on the changed objects itself.    
+Furthermore, the execution status and further status information is stored on the request objects (described in detail in the sections below). This assures that a job cannot be executed in parallel which prevents unpredictable and unwanted side effects and allows the user to troubleshoot job execution errors directly from the request object.    
+
+## 8.1 The Request Object   
+The following information are stored inside the request object:   
+* Requestor (who has started the mass operation). This information is also used to store user information on the changed objects  
+* Upload / Download File of the mass operation, allowing auditing of mass operations   
+* Job state and state information (who started the request, when was the job started and when did it finish)   
+* Information about the job (ID/GUID)
+
+### 8.1.1 Attributes SAPC_REQ_STATE & STATE_INFO  
+In order to make the state and important messages visible in the UI, the new attributes _SAPC_REQ_STATE_ and _SAPC_REQ_STATE_INFO_ are holding informations about the execution status, which are:    
+* PREPROCESSING (the state when the process is preparing the job execution, before the job is actually running)  
+* RUNNING  
+* IDLE  
+* ERROR    
+
+While the status information will show messages like who started the request when, when did the job execution actually start and finish as well as error messages if the job run into errors (Set by new pass in the jobs Set _Job State Finished_).  
+
+
+![Bild Seite 75](https://user-images.githubusercontent.com/101656115/159012024-5d8923e8-685f-4d73-bcba-f461266354bd.png)   
+**Figure 33 - Mass Administration Request State**
+
+### 8.1.2 Error Mail Template SAPC_MASS_JOB_ERROR
+
