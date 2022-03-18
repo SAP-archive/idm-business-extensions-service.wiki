@@ -1599,4 +1599,27 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d8/032660e11849978a2ba2675b5d
 </tbody>
 </table>  
 
-### 5.6.4 Repository Jobs for AD / LDS
+### 5.6.4 Repository Jobs for AD / LDS  
+
+In the following section the repository type jobs are described in the order that they are supposed to be executed.   
+* _SAPC LDAP (ADS) – Connection Test_: This job will check the connection to the system to be connected.  
+* _SAPC LDAP (ADS) – Initial Load_: This job synchronizes the information between the system to be connected and SAP IDM. Additionally, it will create system specific attributes and objects. It is using the repository constant _SAPC_REPOSITORY_SUB_TYPE_ to distinguish between Microsoft Active Directory (AD) and Lightweight Directory Services (LDS). Default value is Microsoft Active Directory (AD).   
+* _SAPC LDAP (ADS) – Update Job_: This job will read updated information from the Microsoft Active Directory / LDS system to SAP IDM. This can be groups but also changes on the identities. Using the repository constant _SAPC_LOAD_SKIP_CHANGES_FROM_BE_ it can be defined whether changes on the identities should be synchronized back from the connected system to SAP IDM or not.  
+* _SAPC LDAP (ADS) – Reconciliation Report_: This job compares the data between SAP IDM and the given backend system and creates an HTML based report showing the differences.  
+* _SAPC LDAP (ADS) – Reset Delta_: This job resets the SAP IDM internal delta key information for the given backend system. It might be required after job failures occurred (for further information see chapter 5.1.3 - UpdateLoadJob).  
+
+It is recommended to execute the jobs from the administration interface (http(s)://[host]:[port]/idm/admin) as described in the following:    
+1. Select the tab _System Configuration_.  
+2. Assure the item _Repositories_ is selected in the left pane.
+3. Select the repository the job is to be executed for from the table in the upper middle section.
+4. Select the tab _Jobs_ from the lower middle section.
+5. Select the job you want to execute and click on the button Run now.
+6. Check the job log after the job has been executed. Use the _Details_ button to see the messages in the log after selecting it from the table in the lower middle section.   
+
+![Bild Seite 58](https://user-images.githubusercontent.com/101656115/158976237-7155a280-c80b-4da1-8479-87bda8ba7321.png)  
+**Figure 27 - Execute Repository Job in Admin UI**   
+
+### 5.6.5 Post Load Configuration Steps   
+#### Manual Configuration of System Specific Attributes   
+The following steps are required to be performed manually:
+
