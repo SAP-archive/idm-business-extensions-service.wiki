@@ -91,6 +91,13 @@ SAP and other SAP products and services mentioned herein as well as their respec
 # 1 Purpose 
 The purpose of this document is to describe the general configuration steps required to manually set up the configuration for the SAP IDM 8.0 rapid-deployment solution within the system landscape that has already been installed using the corresponding installation or configuration guides for installation.
 
+
+
+***
+
+
+***
+
 # 2 Preparation
 ## 2.1 Prerequisites
 ### 2.1.1 Import of SAP Standard Packages
@@ -156,7 +163,15 @@ Other packages (for example the forms and approval packages) must only be import
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158571528-f1abf339-5821-47fe-b830-8fac85b23254.png)  
 There might be missing dependencies during the package-import due to dependency-circles. Those will be resolved later, when all packages are imported.
 
-#3 Initial Configuration
+
+
+***
+
+
+***
+
+
+# 3 Initial Configuration
 ## 3.1 Initial System Setup
 ### 3.1.1 Changing Settings of Standard Attributes
 It is recommended to check (and if needed change) some settings of standard SAP IDM attributes for better usability. 
@@ -1837,6 +1852,10 @@ sapc_recon_%$REP.$NAME%_*</td>
 
 ***
 
+
+
+***
+
 # 6 Approval Configuration  
 Details about the handling of approval workflows of the SAP IDM product can be found at:    
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/aa/8d53c32c224b0e8fb0d8ad028cf629/frameset.htm   
@@ -1914,6 +1933,10 @@ More complex settings can be done based on custom jobs depending on the special 
 If needed you can configure the respective approval steps based on your requirements. Configurable options are based on the standard IDM approval task settings. More details can be found in the standard documentation:    
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/20/01b506b8a64188adcbaa8b8087264d/frameset.htm    
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e8/9a447e443348f4a8a46191c26753ff/content.htm    
+
+
+
+***
 
 
 
@@ -2152,6 +2175,14 @@ If needed you have to manually adapt the list of legal attribute values for this
 ![Bild Seite 74-1](https://user-images.githubusercontent.com/101656115/159010723-d2393afa-f846-4f72-aa91-04194b932ec4.png)  
 
 
+
+***
+
+
+
+***
+
+
 # 8 Mass Administration Jobs 
 In comparison to previous RDS versions, the approach of mass administration jobs has been changed.     
 The major change is, that the jobs are not executed from the administration UI (_/idm/admin_) anymore, but from the manage UI (_/idm_) as a request (entry type _SAPC Request_). The user creating the request in the UI is stored inside the request as well as the uploaded file. This adds transparency to the performed operations, as the information who made the upload is stored not only on the request object but also on the changed objects itself.    
@@ -2295,6 +2326,11 @@ SAPC_REQ_TRIGGER_MASS_CHANGE_ACTIVITY;[GUID of custom Job];;[DisplayName of cust
 ***
 
 
+
+
+***
+
+
 # 9 Rule Engine  
 The rule engine provides functionality to create as many ready to use dynamic groups by csv file upload at one time as required by business.  
 
@@ -2336,6 +2372,11 @@ In order to upload the rule file, execute a mass administration job as described
 ***
 
 
+
+
+***
+
+
 # 10 Transport   
 Details about the transport of SAP IDM configurations from the DEVELOPMENT system to the CONSOLIDATION system and finally to the PRODUCTION system can be found in the standard documentation:      
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/6a/4a929e683b496fbadd0307d8a6286b/content.htm?frameset=/en/d2/322e5c6b784e8ca315a8d7cbc1bc5d/frameset.htm     
@@ -2344,6 +2385,10 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/6a/4a929e683b496fbadd0307d8a6
 The IDM RDS package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
 When you want to export your Identity Store schema and import it into another SAP IDM system you have to consider the system specific attributes. If those attributes differ between the SAP IDM systems you should perform a manual cleanup / correction of the SAP IDM export file(s) and remove all the attributes that should not be part of the export / import process. The main reason for this manual interaction is that currently it is not possible to limit the export to certain attributes only.   
 It is recommended to import the package _com.sap.rds.idm.forms.systemspecific_ directly into each SAP IDM system. This package is usually not transported but directly imported. After the import you perform a manual configuration of the required attributes per each landscape.   
+
+
+***
+
 
 
 ***
