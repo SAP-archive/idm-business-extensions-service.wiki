@@ -1659,6 +1659,60 @@ It is necessary to check out that package in order to modify the configuration o
 In most cases the connected systems to an SAP IDM system vary between the different environments; the same systems should usually not be connected to multiple SAP IDM systems. This means that the system specific attributes are different between the environments. Therefore it is usually not useful to transport the system specific forms but required to maintain them on every environment directly as a customer package (by importing the template on every SAP IDM system directly).  
 
 
-The next configuration steps are necessary to enable the system-specific Web enabled tasks for the new repository. These configurations steps must be executed for each repository.
+The next configuration steps are necessary to enable the system-specific Web enabled tasks for the new repository. These configurations steps must be executed for each repository.   
+1. Open the form _SAPC Display Identity - System Specific Data_ of the imported package _com.sap.rds.idm.forms.systemspecific_ (the name might be different in the system if the package was imported as a new custom package as recommended above).  
+2. Add the system specific attributes to the UI form as shown in the example screenshot below.
+3. Move the attributes up towards the section for system specific attributes of the attribute group, as shown in the example screenshot below and tag the _Read Only_ flag.  
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158992520-08ec8a04-6ca0-48cd-840d-0a4dfcecd70f.png)   
+A value help function of Eclipse Studio allows to find the right attributes. After typing sapc_iden_rep_ the keyboard combination Ctrl+Space will provide a list of attributes to use.  
+
+![Bild Seite 62](https://user-images.githubusercontent.com/101656115/158993274-21873537-7aaa-4bd4-9567-e8bd72da9cf3.png)   
 
 
+![Bild Seite 63](https://user-images.githubusercontent.com/101656115/158993290-5de9c673-9f87-494d-b520-b95dfdf7ba88.png)   
+
+
+
+Repeat the same steps for the form _SAPC Change Identity – System Specific Data_. But for this form the _Read Only_ flag needs to be un-tagged for those system specific attributes that are supposed to be maintainable by user administrators.   
+
+**Reading value help data for system-specific attributes from an SAP AS ABAP back-end system:**   
+* Certain system-specific attributes are using value help data in the Web UI so that the user can select from a list of allowed, predefined values. This value help data needs to be filled initially. If the job _SAPC AS ABAP - Read System Specific AttrValueHelp_ has not been executed yet, please do so as described in RepositoryJobsABAP.   
+
+**Configuring a set of system-specific attributes to use value help data:**   
+* Some system-specific attributes should be set to use only allowed values from the value help table.  
+1. Navigate to your _Identity Store_ → _Identity Store Schema_ → _Attributes_.
+2. For the attributes below, go to the _Attribute values_ tab and configure the use of value help data.
+3. Select the _Value help_ radio button and enter **mxi_AttrValueHelp** in the _Table name_ field for all attributes.  
+4. Be sure to always select the _Language dependent_ flag.    
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Attribute Name</td>
+<td>Values ID</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_USER_CATEGORY_&lt;rep&gt;</td>
+<td>&nbsp;SAPC_IDEN_REP_USER_CATEGORY_&lt;rep&gt;</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_ADMIN_UNIT_&lt;rep&gt;</td>
+<td>&nbsp;SAPC_IDEN_REP_USER_CATEGORY_&lt;rep&gt;</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_IDEN_REP_LICENSE_TYPE_&lt;rep&gt;</td>
+<td>&nbsp;SAPC_IDEN_REP_LICENSE_TYPE_&lt;rep&gt;</td>
+</tr>
+</tbody>
+</table>  
+
+* ![Ausrufezeichen](https://user-images.githubusercontent.com/101656115/158994097-901a5418-cf7a-4322-90b5-1710dd52cc4f.png)  
+The following attributes are already part of the job _SAPC AS ABAP - Read System Specific AttrValueHelp_, but caused by technical limitations, they cannot be loaded automatically by default. Nevertheless, it is possible to set up custom value help data for these attributes and use the value help with your custom value help data. The job _SAPC – Read AttrValueHelp_ of the package _com.sap.rds.idm.system.administration_ can be used to upload a set of data for those (see UploadAttributeValueHelpData). The attributes are:  
+  *  SAPC_IDEN_REP_START_MENU_%$rep.$NAME%  
+  *  SAPC_IDEN_REP_PARAMETER_%$rep.$NAME%
+
+
+## 5.8 Removing a Backend System  
+
+If you need to remove a backend system from the SAP IDM configuration you have to perform the following steps. Some of the deletion steps will be executed by a job; other steps have to be executed manually. Please make sure you execute the steps in the described order.   
