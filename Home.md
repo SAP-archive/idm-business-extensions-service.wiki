@@ -1523,9 +1523,80 @@ Usage of GUID to provision data:
       *  For provisioning based on the LDAP protocol the GUID has to be put within brackets ([91390352-3e4b-4d2c-a263-743484e60709])  
 
 ### 5.6.2 Preparation Steps   
-Before you can connect a Microsoft Active Directory / LDS system to SAP Identity Management, you need a service user with administrative access to the Active Directory / LDS that is used to establish the connection.   
+Before you can connect a Microsoft Active Directory / LDS system to SAP Identity Management, you need a service user with administrative access to the Active Directory / LDS that is used to establish the connection.    
 
 ### 5.6.3 Creating the AD / LDS Repository   
-Before connecting a Microsoft Active Directory / LDS system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm   
+Before connecting a Microsoft Active Directory / LDS system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:     
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm      
 
+### Procedure    
+1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
+2. Make sure _Repositories_ is selected in the left hand pane of the screen.
+3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.  
+
+![Bild Seite 56-1](https://user-images.githubusercontent.com/101656115/158973555-792a7246-d83b-4538-bcb2-ad02357d5500.png)  
+**Figure 25 - Create Microsoft Active Directory Repository**   
+
+4. Select _SAPC_ActiveDirectory_ from the selection menu in the popup window. Enter a name and a description for the repository to be created.    
+
+![Bild Seite 56-2](https://user-images.githubusercontent.com/101656115/158973702-aaff9a37-418d-4e1e-959e-d1526c08fe80.png)  
+**Figure 26 -Define Microsoft Active Directory Repository**   
+
+5. Click _OK_.  
+6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):    
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d8/032660e11849978a2ba2675b5dd719/content.htm.    
+7. Maintain additional (RDS specific) information as described in the table below:
+
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Name</td>
+<td>Current Value</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>&nbsp;MX_REQ_PRIV_NOMASTER_TASK</td>
+<td>&nbsp;SAPC No Master Process</td>
+<td>Process that will be called if the account privilege is missing on an identity. The default process will assign the missing account privilege automatically and thus trigger the creation of the user after an&nbsp;assignment has been added. Remove the process if that is not wanted.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_PRODUCTIVE</td>
+<td>&nbsp;True [Checkbox]</td>
+<td>&nbsp;Enable if repository should be active in the system (for instance to be displayed in forms: <em>Reset Password, Enable/Disable Identity</em>)</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REP_DISPLAYNAME</td>
+<td>&nbsp;</td>
+<td>&nbsp;Display name of the repository, used in user interfaces for end users.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_FILTER_*</td>
+<td>&nbsp;</td>
+<td>
+<p>Those constants can be used to filter objects to be read. If for example only Z* groups should be read a filter value for SAPC_LOAD_FILTER_GROUP would be &ldquo;where cn like 'Z%'&rdquo;<br /> Can also be used like blacklist, if for examples TMP* users shall not be loaded the filter value for SAPC_LOAD_FILTER_USER would be &ldquo;where userid not like 'TMP%'&rdquo;&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>!!!</p>
+<p>Depending on your database type and the way you loaded your data into SAP IDM please be aware of lowercase / uppercase during filtering and adapt your filter accordingly.&nbsp;&nbsp;</p>
+<p>!!!</p>
+</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_LOAD_SKIP_CHANGES_FROM_BE</td>
+<td>&nbsp;TRUE</td>
+<td>This flag is used to control whether the update load job is loading changes on user from the connected systems (false). If it is true (default), only roles, profiles and additional user information will be read from the SAP AS ABAP system. If it is false, also changes on attributes and role or profile assignments will by synchronized back into SAP IDM.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_CN_NAMING_CONVENTION</td>
+<td>&nbsp;%MX_FIRSTNAME% %MX_LASTNAME%</td>
+<td>This constant determines the naming convention of the user CN. Possible values could be: 1. %MSKEYVALUE%; 2. %MX_FIRSTNAME% %MX_LASTNAME%; 3. %MX_LASTNAME%, %MX_FIRSTNAME%.</td>
+</tr>
+<tr>
+<td>&nbsp;SAPC_REPOSITORY_SUB_TYPE</td>
+<td>&nbsp;AD</td>
+<td>Determine the repository sub-type. AD for Microsoft Active Directory, LDS for Microsoft Lightweight Directory Services.</td>
+</tr>
+</tbody>
+</table>  
+
+### 5.6.4 Repository Jobs for AD / LDS
