@@ -1716,3 +1716,24 @@ The following attributes are already part of the job _SAPC AS ABAP - Read System
 ## 5.8 Removing a Backend System  
 
 If you need to remove a backend system from the SAP IDM configuration you have to perform the following steps. Some of the deletion steps will be executed by a job; other steps have to be executed manually. Please make sure you execute the steps in the described order.   
+#### Procedure  
+1. In the Administration and Monitoring interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
+2. Make sure _Packages_ is selected in the left hand pane of the screen.
+3. Enter _com.sap.rds.idm.system.administration_ in the filter field and click on Go.
+4. In the lower section of the page select the tab _Constants_.
+5. Go to constant _SAPC_REMOVE_REPOSITORY_NAME_ and enter the repository name that you want to remove.
+6. Now select the tab _Jobs_.
+7. Select job _SAPC - Removal of Repository_ from the table shown in the left panel of the lower section, check that the dispatcher settings for the job are fine and run the job by clicking _Run Now _from the information section. 
+8. Afterwards perform the following steps manually: 
+   * a.) Delete System Specific Attributes
+     * Go to your Identity Store Schema within Eclipse
+     * Click on _Attributes_   
+
+![Bild Seite 65-1](https://user-images.githubusercontent.com/101656115/158995727-3117e3a1-286e-4b24-88dc-71762f3b36d6.png)  
+**Figure 31 - Attribute of Identity Store Schema**  
+
+* Filter for your specific name of the backend system (example CRM102_01)
+
+![Bild Seite 65-2](https://user-images.githubusercontent.com/101656115/158995874-9234cf5d-4f3d-4e89-87a0-e97a3a56af64.png)  
+**Figure 32 - Filtering of Attributes in Identity Store Schema**  
+
