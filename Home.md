@@ -1896,5 +1896,177 @@ To enable the approval workflow for a given privilege or business role you have 
 ![Bild Seite 70-1](https://user-images.githubusercontent.com/101656115/159006444-717cea36-7ef5-4a41-9c8f-a787b446ea40.png)  
 * By saving your changes the respective privilege or business role is enabled for the workflow  
 
-You can also activate the workflow on repository level so that it is inherited to all privileges of this repository. To do so please follow the steps:
+You can also activate the workflow on repository level so that it is inherited to all privileges of this repository. To do so please follow the steps:   
+* In the Administration and Monitoring interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.  
+* Make sure _Repositories_ is selected in the left hand pane of the screen.   
+* Select your repository   
+* Make sure that the tab _Constants_ is enabled and maintain the following repository constants based on your requirements:   
+  *  To find the correct process you can search for “_approval_”
+  *  MX_VALIDATE_ADD_TASK  
+  *  MX_VALIDATE_DEL_TASK
+  *  MX_VALIDATE_MOD_VALIDITY_TASK
 
+![Bild Seite 70-2](https://user-images.githubusercontent.com/101656115/159006930-ae3de1ea-1a53-4c5c-a73a-e0f7a0a13d24.png)    
+More complex settings can be done based on custom jobs depending on the special requirements.  
+
+## 6.4 Configuration of Approval Steps  
+If needed you can configure the respective approval steps based on your requirements. Configurable options are based on the standard IDM approval task settings. More details can be found in the standard documentation:    
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/20/01b506b8a64188adcbaa8b8087264d/frameset.htm    
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e8/9a447e443348f4a8a46191c26753ff/content.htm    
+
+
+
+***
+
+
+# 7 Further Configuration Details  
+## 7.1 Script sapc_localStandardScriptsContainer   
+Mainly caused by product limitations in the early version(s) of SAP IDM 8.0 it was necessary to collect certain SAP standard scripts in one container script to enable the IDM RDS delivery.   
+
+In the below table you can find an overview about the scripts contained in this container script.   
+
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Script</td>
+<td>Package / Connector</td>
+<td>Comments</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkAcademicTitleValue</td>
+<td>&nbsp;ABAP</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkAdminValue</td>
+<td>&nbsp;ABAP</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkGroupValue</td>
+<td>&nbsp;ABAP</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkNull</td>
+<td>&nbsp;ABAP</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkPrefixValue</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkPrinterValue</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkSalutationValue</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_checkSupplementValue</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_abap_skipExistingValueHelpEntry</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_setRequiredPrivilege</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_getRepositoryType</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_getPrivilegeType</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_abap_generateSelectValidityStatement</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_getAccountPrivilegesWithDelimiter</td>
+<td>ABAP&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_bs_stopMsSqlPass</td>
+<td>BusinessSuite</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_bs_stopOraclePass</td>
+<td>BusinessSuite</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_asj_getLocaleLanguage</td>
+<td>AS Java</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;sap_asj_getLocaleVariant</td>
+<td>AS Java</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_asj_checkSPMLValidDate</td>
+<td>AS Java</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_ad_checkTable</td>
+<td>AD</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_ad_cleanMemberOf</td>
+<td>AD</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_removeMemberOfNotPartOfStartingPointGroups</td>
+<td>AD</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_findPrimaryDeltaObject</td>
+<td>General</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_findPrimaryDeltaObject</td>
+<td>General</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_core_getDatabasePrefix</td>
+<td>General</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>sap_noop</td>
+<td>General</td>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>   
+
+In case the respective SAP standard script is changed and will be updated by a patch it is necessary to check and update the same script within _sapc_localStandardScriptsContainer_ as well.   
+
+## 7.2 Configuration of System Specific Attributes  
+By default delivery the IDM RDS package is configured to have system specific attributes that depend on values and attribute events of global attributes.  
+This means once the global attribute value is changed in SAP IDM the respective system specific attributes are updated as well.  
