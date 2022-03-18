@@ -109,7 +109,8 @@ Following packages need to be installed (in the below order):
 Further explanations about the package structure of the SAP Provisioning Framework you can find here: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/19/0596659b1245399f0fed52b4349154/content.htm?frameset=/en/19/0596659b1245399f0fed52b4349154/frameset.htm.
 It is recommended to put all the packages of the SAP Provisioning Framework into a subfolder like shown on the picture below.
 
-![Bild Seite 9](https://user-images.githubusercontent.com/92148547/158562907-aab80b2b-8ce9-4533-93c2-541f823706ef.png)
+![Bild Seite 9](https://user-images.githubusercontent.com/92148547/158562907-aab80b2b-8ce9-4533-93c2-541f823706ef.png)  
+**Figure 1 - Recommended Folder Structure in Eclipse - SAP**
 
 An explanation about the package structure of the rapid deployment solution can be found in Figure 2 - Recommended Folder Structure in Eclipse.
 
@@ -2343,6 +2344,10 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/6a/4a929e683b496fbadd0307d8a6
 The IDM RDS package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
 When you want to export your Identity Store schema and import it into another SAP IDM system you have to consider the system specific attributes. If those attributes differ between the SAP IDM systems you should perform a manual cleanup / correction of the SAP IDM export file(s) and remove all the attributes that should not be part of the export / import process. The main reason for this manual interaction is that currently it is not possible to limit the export to certain attributes only.   
 It is recommended to import the package _com.sap.rds.idm.forms.systemspecific_ directly into each SAP IDM system. This package is usually not transported but directly imported. After the import you perform a manual configuration of the required attributes per each landscape.   
+
+
+***
+
 
 # 11 Appendix
 ## 11.1 Overview of System Specific Attributes  
