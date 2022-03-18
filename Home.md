@@ -2199,4 +2199,80 @@ Since the user does not get direct feedback about whether a job is running or no
 
 ## 8.2 Setting Up a Custom Mass Administration Job
 
+Customers can utilize the mass administration logic of IdM Business Extensions for upload jobs as well as for download jobs. The following sequence shows the procedure with an example job called Upload Identities:   
+1. Creation of the Job inside the customer package.   
+    *  a.) Add following scripts to the job (in addition to the scripts required by the jobs logic)   
+<table>
+<tbody>
+<tr>
+<td>&nbsp;Source Package</td>
+<td>Script Name</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.core</td>
+<td>&nbsp;sapc_core_script_functions</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.core</td>
+<td>&nbsp;sapc_core_getNolock</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.core</td>
+<td>&nbsp;sapc_getJobVar</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.mass.administration</td>
+<td>&nbsp;sapc_setInitialJobConstants</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.mass.administration</td>
+<td>&nbsp;sapc_getRequestMSKEY</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.mass.administration</td>
+<td>&nbsp;sapc_setJobState</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.mass.administration</td>
+<td>&nbsp;sapc_setFileAttributeContentForRequest</td>
+<td>*</td>
+</tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.core</td>
+<td>&nbsp;sapc_getMskeyvalueFromMSKEY</td>
+<td>*&nbsp;</td>
+</tr>
+</tbody>
+</table>  
+* only required for download jobs (jobs where data from IDM DB is downloaded)   
+
+![Bild Seite 77-2](https://user-images.githubusercontent.com/101656115/159015591-ff6f7647-0f9e-4417-a987-c592802f4303.png)  
+**Figure 36 - Scipts for Custom Mass Administration Job**  
+  * b.) The file name will be taken from the request object. In the pass where you read the file has to be of value $FUNCTION.sapc_getJobVar(SAPC_REQ_TRIGGER_MASS_CHANGE_FILE_PATH)$$ as shown in the screenshot below:
+
+![Bild Seite 78-1](https://user-images.githubusercontent.com/101656115/159015858-d71e8b78-daf7-4967-972e-68c861b6eea8.png)   
+**Figure 37 - File Name for Custom Mass Administration Job**
+
+  * c.) Copy the first and the last pass from one of the existing mass administration jobs from the IdM Business Extensions Package into the same position of the custom job:   
+
+![Bild Seite 78-2](https://user-images.githubusercontent.com/101656115/159016238-f02982fb-69dd-4a51-a3c7-db79aa7a4c6b.png)  
+**Figure 38 - Pass Set Job State of Custom Mass Administration Job**
+
+2. Upload a new entry for the value help of attribute _Activity_ of entry type _SAPC Request_.
+  * a.) Prepare a file for the upload of the new value.  
+The first line is:  
+ValId;ValKey;ValLocale;ValText  
+The second line is:   
+SAPC_REQ_TRIGGER_MASS_CHANGE_ACTIVITY;[GUID of custom Job];;[DisplayName of custom Job]   
+  * b.) Perform an upload of the file prepared in the previous step, using the _SAPC Request_ as shown in the screenshot below
+
+![Bild Seite 78-3](https://user-images.githubusercontent.com/101656115/159016979-216cb107-23e5-4b11-9523-20d98cac541f.png)  
+**Figure 39 - Upload Value Help for Custom Mass Administration Job**   
 
