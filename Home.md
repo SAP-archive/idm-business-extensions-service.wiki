@@ -1459,7 +1459,17 @@ In the following section the repository type jobs are described in the order tha
 The handling of the filters by using the repository constants _SAPC_LOAD_FILTER_*_ in jobs _SAPC HANA – Initial Load_ and _SAPC HANA – Update Job_ is different to the same jobs for SAP AS ABAP, SAP AS JAVA and Microsoft  ADS. The HANA jobs consider the filters already during the reading of all data from the backend system (as part of the SOURCE SQL statements of the jobs).   
 
 * ![Leuchte](https://user-images.githubusercontent.com/101656115/158966499-700d180c-1b74-4978-bdee-8846bc81c908.png)  
-Please be aware of the fact that certain HANA user parameters are treated as special user parameters and synchronized with the respective SAP IDM attributes directly (such as E-Mail being synchronized with _MX_MAIL_PRIMARY_). All other HANA user parameters are synchronized to the global and / or system specific attributes for HANA user parameters (attributes _MX_USER_PARAMS_ and _SAPC_IDEN_REP_HANA_PARAMETERS_[repname]_).  
+Please be aware of the fact that certain HANA user parameters are treated as special user parameters and synchronized with the respective SAP IDM attributes directly (such as E-Mail being synchronized with _MX_MAIL_PRIMARY_). All other HANA user parameters are synchronized to the global and / or system specific attributes for HANA user parameters (attributes MX_USER_PARAMS_ and _SAPC_IDEN_REP_HANA_PARAMETERS_[repname]).  
 
 ### 5.4.5 Post Load Configuration Steps  
-#### Manual Configuration of System Specific Attributes
+#### Manual Configuration of System Specific Attributes   
+
+The following steps are required to be performed manually:   
+Changing of attribute _SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]:    
+* Navigate to your Identity Store → _Identity Store Schema_ → _Attributes_ and open attribute _SAPC_IDEN_REP_ENCRYPTED_PASSWORD_[repository]_.  
+* Choose the _Presentation_ tab.  
+* Select the _Hide input_ checkbox and save the changes.   
+ 
+![Bild Seite 53](https://user-images.githubusercontent.com/101656115/158968072-71c1fcab-b6bb-4294-a9a6-0297e351efbc.png)  
+**Figure 23 - Hide Encrypted Password**
+
