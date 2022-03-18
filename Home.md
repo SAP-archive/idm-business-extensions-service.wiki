@@ -1321,3 +1321,58 @@ The following jobs should be scheduled to run on a frequent basis:
 
 It is mandatory to schedule those jobs for every repository. Follow the instructions:  
 
+1. Open the IDM _Administration and Monitoring Interfac_e on http(s)://[host]:[port]/idm/admin.
+2. Go to tab _System Configuration_.
+3. In the left hand pane select _Repositories_ and select the repository to schedule the job for from the upper table. 
+4. In the lower section of the page select the tabs _Jobs_ and chose the job to be scheduled.
+5. Select a scheduling rule from the _Schedule Rule_ drop down menu that is set to _On Demand_ by default.
+6. Save the setting and repeat it for other jobs and repositories.   
+
+![Bild Seite 49](https://user-images.githubusercontent.com/101656115/158962570-be9f8d6c-b054-47e7-9617-ab20f60df7f2.png)   
+**Figure 20 - Scheduling of Repository Job**
+
+
+## 5.4 Connecting an SAP HANA System
+### 5.4.1 General Information  
+The connectivity to an SAP HANA system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/93/831fcc0ff044c78a0ad718ac9472be/content.htm?frameset=/en/f9/0d3de3dc0f47c6bbcc17c4e83f27f7/frameset.htm   
+   
+The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.    
+Please make yourself familiar with the restrictions that apply to all connectors and to SAP HANA connector only.    
+Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm    
+Restrictions for SAP HANA System Connectors:     
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d1/ce4aa1928d4942b901dc2ba27261a7/content.htm    
+
+
+### 5.4.2 Preparation Steps
+To be able to connect to the SAP HANA system a specific database driver is needed to be installed on the machine(s) where the SAP IDM dispatcher(s) is/are running.       
+**Procedure**      
+Adding JDBC Driver in Identity Management Dispatcher Classpath:         
+1. Download the latest available version of _ngdbc.jar_ file for HANA JDBC driver. It is delivered as part of the SAP HANA client at SAP Service Marketplace.    
+2. Copy it to the system where the dispatcher(s) is/are running, for example in the Identity Center Java subfolder.    
+3. Navigate to the folder “…\Identity Center\Service-Scripts” and open the [dispatcher_name].prop file(s) for all dispatchers.    
+4. In the section DSECLASSPATH add the path to HANA JDBC driver ngdbc.jar file. For example:      
+DSECLASSPATH=%DSE_HOME%/Java/DSE.jar:%DSE_HOME%/Java:%DSE_HOME%/Java/sapjco.jar:%DSE_HOME%/Java/sapjco3.jar:%DSE_HOME%/Java/ngdbc.jar    
+5. Restart your dispatcher(s).     
+
+To connect to an SAP HANA system, you need a technical user that is used to establish the connection. This technical user should only have the necessary authorizations in the back-end system as required for your use case.  
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158963594-cea62417-0eb5-4a1a-8118-4939f6baf3a6.png)  
+It is recommended to use HANA roles for provisioning of user assignments instead of assigning HANA privileges directly.  
+
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158963594-cea62417-0eb5-4a1a-8118-4939f6baf3a6.png)   
+_HANA Catalog Roles_ are also called _HANA Runtime Roles_ in the SAP IDM documentation. _HANA Repository Roles_ are also called _HANA Designtime_ Roles in the SAP IDM documentation. The main difference for provisioning of user assignments between those objects in SAP IDM is the value of attribute _MX_HANA_ROLE_TYPE_ (taken from _CREATOR_ column in SAP HANA):   
+  *  **_SYS_REPO**: HANA Designtime Role; grantor during provisioning of the assignment done by the SAP IDM connector is _SYS_REPO     
+  *  **Any other value**: HANA Catalog Role; grantor during provisioning of the assignment is the connection user entered in the SAP HANA repository in SAP IDM     
+  
+* ![Leuchte](https://user-images.githubusercontent.com/101656115/158963594-cea62417-0eb5-4a1a-8118-4939f6baf3a6.png)   
+If you need to provision assignments to HANA System Privileges you have to enhance the permissions of the technical connection user. This user needs to be assigned to each HANA System Privilege that should be used and must have the flag “_Grantable to other users and roles_” enabled.   
+
+More details can be found in this chapter of the official SAP IDM 8.0 documentation:   
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e7/5973d32b174ed7a2107dd5c680d1fb/content.htm   
+
+**Procedure**   
+
+
+
+
