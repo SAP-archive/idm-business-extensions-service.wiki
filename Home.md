@@ -1737,3 +1737,8 @@ If you need to remove a backend system from the SAP IDM configuration you have t
 ![Bild Seite 65-2](https://user-images.githubusercontent.com/101656115/158995874-9234cf5d-4f3d-4e89-87a0-e97a3a56af64.png)  
 **Figure 32 - Filtering of Attributes in Identity Store Schema**  
 
+* Delete the respective attribute manually   
+
+* b.) Delete System Specific Database Tables  
+  *  Delete the system specific database tables manually on your database; this usually requires involvement of your DBA (database administrator)  
+  *  An overview about the respective system specific database tables is provided in the table below.
