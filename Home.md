@@ -137,13 +137,13 @@ Please have a look at SAP note 2297163 - SAP NetWeaver Identity Management rapid
 
 ## 2.3 Import the IDM RDS Packages 
 In this step, you import the following files into your SAP Identity Management system: 
-* _IDM_80_Identity_Store_Schema_v<xx>.idmschema_
+* _IDM_80_Identity_Store_Schema_v[xx].idmschema_
 Import the identity store schema of the rapid-deployment solution: 
 1. Open Eclipse
 2. Go to your identity store where you want to import of the solution package. 
 3. Right click on _Identity store schema_.
 4. From the context menu, choose _Import_...
-5. Select _IDM80_RDS_Identity_Store_Schema_V<xx>.idmschema_ (always use the latest version) file and choose Open 
+5. Select _IDM80_RDS_Identity_Store_Schema_V[xx].idmschema_ (always use the latest version) file and choose Open 
 
 Import the rapid-deployment solution packages:
 1. Open Eclipse.
@@ -284,7 +284,7 @@ Be aware of the different syntax of file system paths on Windows and UNIX based 
 Other sub folders might be required later, if custom mass administration jobs are created for other entry types (more about custom mass administration jobs in section).
 
 ### 3.1.3 Setting IDM RDS Package Constants
-The following package constants are required to be maintained in the SAP IDM Administration and Monitoring interface. To do that, open the Administration and Monitoring interface (http(s)://<host>:<port>/idm/admin), change to tab System Configuration, select Packages in the left-hand pane, click Go (or filter first for your desired package) and select the package to set the constants as described below. Please be aware that you have to maintain constants of standard packages and IDM RDS packages.
+The following package constants are required to be maintained in the SAP IDM Administration and Monitoring interface. To do that, open the Administration and Monitoring interface (http(s)://[host]:[port]/idm/admin), change to tab System Configuration, select Packages in the left-hand pane, click Go (or filter first for your desired package) and select the package to set the constants as described below. Please be aware that you have to maintain constants of standard packages and IDM RDS packages.
 * **com.sap.idm.util.notification**: If you want to use E-Mail notification, please make sure you maintained the necessary details for the notification package of the standard SAP Provisioning Framework.
 A detailed explanation of the standard package constants can be found here http://help.sap.com/saphelp_nwidmic_80/helpdata/en/66/b9be6cac10458b8bd5aeaae1ef276f/content.htm?frameset=/en/66/b9be6cac10458b8bd5aeaae1ef276f/frameset.htm.    
 * **com.sap.rds.idm.core**: 
@@ -398,7 +398,7 @@ Be aware of the different syntax of file system paths on Windows and UNIX based 
 ### 3.1.4 Create Minimum Data in the System 
 **Create Minimum Data**
 Execute the job _SAPC_CreateMinimumData_ to create basic data required for next steps.
-1. Go to the Monitoring and Administration Interface (http(s)://<host>:<port>/idm/admin) and chose tab _System Configuration_.
+1. Go to the Monitoring and Administration Interface (http(s)://[host]:[port]/idm/admin) and chose tab _System Configuration_.
 2. In the left hand pane select Packages and search for package _com.sap.rds.idm.configitem_.
 3. In the lower section of the page select the tab _Jobs_.
 4. Select job _SAPC_CreateMinimumData_ from the table shown in the left panel of the lower section, check that the dispatcher settings for the job are fine and run the job by clicking _Run Now_ from the information section. 
@@ -412,7 +412,7 @@ The result of the job is:
 
 Execute the job _SAPC - Create Minimum Data_ to create basic data required for next steps. 
 6. Copy the file _SAPC_Form_Privileges.csv_ from the RDS templates folder to the _UPLOAD_ folder created in step 3.1.2.
-7. Go to the Monitoring and Administration Interface (http(s)://<host>:<port>/idm/admin) and chose tab _System Configuration_.
+7. Go to the Monitoring and Administration Interface (http(s)://[host]:[port]/idm/admin) and chose tab _System Configuration_.
 8. In the left hand pane select _Packages_ and search for package _com.sap.rds.idm.system.administration_.
 9. In the lower section of the page select the tab _Jobs_.
 10. Select job _SAPC Create Minimum Data_ from the table shown in the left panel of the lower section, check that the dispatcher settings for the job are fine and run the job by clicking _Run Now_ from the information section.
@@ -437,7 +437,7 @@ In order to set translation texts for attributes created in the schema only at r
 The translation texts can be adapted in the file mentioned below before being uploaded into the database. 
 
 Execute the job SAPC – Upload Default Translation Texts for System Spec Attributes in order to have language translation templates in the database, which will be used later when the systems are connected.
-1. Copy the file _SAPC_Translations_Upload_SystemSpecificAttributes.csv_ from the templates delivered with the RDS to the folder <your upload>\TRANSLATION and adapt it if necessary (for example if further languages are required).
+1. Copy the file _SAPC_Translations_Upload_SystemSpecificAttributes.csv_ from the templates delivered with the RDS to the folder [your upload]\TRANSLATION and adapt it if necessary (for example if further languages are required).
 2. Navigate to the jobs of the package _com.sap.rds.idm.system.administration_ as shown in Figure 4 - Run Job from Admin UI.
 3. Select the job _SAPC Upload Default Translation Texts for System Spec Attributes_ and click _Run Now_.
 4. Check the job log for potential issues. 
@@ -461,7 +461,7 @@ The former RDS comes with its own notification templates and its own template cl
 
 **Upload Attribute Help Data**    
 Certain attributes in the schema require value help information in the database. The job _SAPC Read AttrValueHelp_ can be utilized to upload value help information for the attributes of the RDS and can also be used to upload custom attribute value help information, for custom attributes.
-1. Log in to SAP Identity Management User Interface (IDM UI on http(s)://<J2EE-host>:<J2EE-port>/idm) and chose the Manage tab entry type SAPC Request.
+1. Log in to SAP Identity Management User Interface (IDM UI on http(s)://[J2EE-host]:[J2EE-port]/idm) and chose the Manage tab entry type SAPC Request.
 2. Click the Create… button and chose the task Create Mass Administration Request from folder Mass Administration Forms (RDS). Click on Chose Task.
 
 ![Bild Seite 18-1](https://user-images.githubusercontent.com/92148547/158608093-f0432887-2c8e-4b95-8380-144a960a4635.png)   
@@ -522,7 +522,7 @@ There are two enhancements delivered with the rapid-deployment solution that you
 1. Log on to the database using the _SQL Server Management Studio_ tool for Microsoft SQL Server. For this operation, you need a user with administrative access rights (for example, user _mxmc_oper_).
 2. To open a new editor window, choose _New Query_.
 3. Make sure that you are connected to the proper database of your SAP Identitiy Management installation (standard database is _mxmc_db_).
-4. Paste the content of the files _IDM_BE_sapc_mxp_add_link_audit_MS-SQL.sql_, _IDM_BE_sapc_link_ext_hybrid_<lang>_MS-SQL.sql_, _IDM_BE_sapc_mc_repository_delete_MS-SQL.sql_ and _IDM_BE_sapc_mxp_attr_delete_MS-SQL.sql_ into the editor window. The scripts should be executed separately.
+4. Paste the content of the files _IDM_BE_sapc_mxp_add_link_audit_MS-SQL.sql_, _IDM_BE_sapc_link_ext_hybrid_[lang]_MS-SQL.sql_, _IDM_BE_sapc_mc_repository_delete_MS-SQL.sql_ and _IDM_BE_sapc_mxp_attr_delete_MS-SQL.sql_ into the editor window. The scripts should be executed separately.
 5. Execute the SQL code.
 6. Verify that the code was executed without errors.
 
@@ -530,7 +530,7 @@ There are two enhancements delivered with the rapid-deployment solution that you
 1. Log on to the database using the _SQL Server Management Studio_ tool for Sybase ASE (for example iSQL or Squirrel). For this operation, you need a user with administrative access rights (for example, user _mxmc_oper_).
 2. To open a new editor window, choose _New Query_.
 3. Make sure that you are connected to the database schema of your SAP Identitiy Management installation (standard database is _mxmc_db_).
-4. Paste the content of the files _IDM_BE _sapc_mxp_add_link_audit_ASE.sql,_ _IDM_BE _sapc_link_ext_hybrid_<lang>_ASE.sql_, _IDM_BE _sapc_mc_repository_delete_ASE.sql_ and _IDM_BE _sapc_mxp_attr_delete_ASE.sql_ into the editor window. The scripts should be executed separately.
+4. Paste the content of the files _IDM_BE _sapc_mxp_add_link_audit_ASE.sql,_ _IDM_BE _sapc_link_ext_hybrid_[lang]_ASE.sql_, _IDM_BE _sapc_mc_repository_delete_ASE.sql_ and _IDM_BE _sapc_mxp_attr_delete_ASE.sql_ into the editor window. The scripts should be executed separately.
 Execute the SQL code.
 5. Verify that the code was executed without errors.
 
@@ -538,7 +538,7 @@ Execute the SQL code.
 1. Log on to the database using the _Oracle SQL Developer_. For this operation, you need a user with administrative access rights (for example, user _mxmc_oper_, for DB2: _IC_OPER_).
 2. To open a new editor window, choose _New Query_.
 3. Make sure that you are connected to the proper database of your SAP Identitiy Management installation (standard database is _mxmc_db_; for DB2 it is called _IC_).
-4. Paste the content of the files _IDM_BE_sapc_mxp_add_link_audit_ORACLE.sql_, _IDM_BE_sapc_link_ext_hybrid_<lang>_ORACLE.sql_, _IDM_BE_sapc_mc_repository_delete_ORACLE.sql_ and _IDM_BE_sapc_mxp_attr_delete_ORACLE.sql_ into the editor window. The scripts should be executed separately.
+4. Paste the content of the files _IDM_BE_sapc_mxp_add_link_audit_ORACLE.sql_, _IDM_BE_sapc_link_ext_hybrid_[lang]_ORACLE.sql_, _IDM_BE_sapc_mc_repository_delete_ORACLE.sql_ and _IDM_BE_sapc_mxp_attr_delete_ORACLE.sql_ into the editor window. The scripts should be executed separately.
 5. Replace _&&PREFIX_ with your database prefix (for example, _MXMC_).
 6. Execute the SQL code.
 7. Verify that the code was executed without errors.
@@ -568,18 +568,18 @@ Follow the steps below to perform those changes.
 2. To open a new editor window, choose _New Query_.
 3. Make sure that you are connected to the proper database of your SAP Identitiy Management installation (standard database is _mxmc_db_).
 4. Execute the following SQL code:  
-**GRANT select,insert,update,delete ON mc_language_translations TO <your db prefix>_rt_role**  
-**GRANT select on SAPC_LINK_EXT_HYBRID TO <your db prefix>_rt_role**  
-**GRANT select on idmv_packages TO <your db prefix>_rt_role**  
-**GRANT execute on sapc_mxp_xadd_link_audit TO <your db prefix>_rt_role**  
-**grant select on mcv_syslog_ext to <your db prefix> _rt_role**
+**GRANT select,insert,update,delete ON mc_language_translations TO [your db prefix]_rt_role**  
+**GRANT select on SAPC_LINK_EXT_HYBRID TO [your db prefix]_rt_role**  
+**GRANT select on idmv_packages TO [your db prefix]_rt_role**  
+**GRANT execute on sapc_mxp_xadd_link_audit TO [your db prefix]_rt_role**  
+**grant select on mcv_syslog_ext to [your db prefix] _rt_role**
 5. Verify that the code was executed without errors. 
 
 **In case of Oracle or IBM DB2:**
 1. Log on to the database using the _Oracle SQL Developer_ tool (or a correlating tool for DB2). For this, you need a user with administrative access rights (user _mxmc_oper_ or _IC_OPER_ for DB2 or the operating system user).
 2. Make sure that you are connected to the proper database of your SAP Identitiy Management installation (standard database is _mxmc_db_).
 Execute the following SQL code:   
-**GRANT select,insert,update,delete ON mc_language_translations TO <your db prefix>_rt_role;**   
+**GRANT select,insert,update,delete ON mc_language_translations TO [your db prefix]_rt_role;**   
 **GRANT select on SAPC_LINK_EXT_HYBRID TO [your db prefix]_rt_role;**  
 **GRANT select on idmv_packages TO [your db prefix]_rt_role;**  
 **GRANT execute on sapc_mxp_xadd_link_audit TO [your db prefix]_rt_role;**  
@@ -595,7 +595,7 @@ For example if the global validity of a user gets extended, but the validity on 
 
 
 1. In your identity store, choose the following navigation path: _Identity store schema_ → _Attributes_.
-2. Open the attributes listed below, navigate to the Event tasks tab and link the following processes for the events Add, Modify, and Delete according to the event: SAPC_Handle_System_Specific_Attribute_<operation> (located in package com.sap.rds.idm.core)
+2. Open the attributes listed below, navigate to the Event tasks tab and link the following processes for the events Add, Modify, and Delete according to the event: SAPC_Handle_System_Specific_Attribute_[operation] (located in package com.sap.rds.idm.core)
 * MX_VALIDFORM  
 * MX_VALIDTO
 
@@ -945,7 +945,7 @@ The delta mechanism has a security function to prevent malfunction. It has a max
 The chance of this issue to arise is high during authorization management projects.  
 
 * ![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158786872-92d5e476-ba15-4d5b-8411-23aba75272fb.png)  
-The _Update_ job is utilizing the build in delta mechanism of SAP IDM. This allows IDM to automatically delete privileges and privilege assignments in the database, if they have been deleted on the target system during the execution of the _Update Job_. If the execution fails, it is recommended to reset the delta in order to avoid malfunction of the job. If this is required to be done, the job “SAPC – <repository type> Reset Delta” needs to be executed from the _Administration and Monitoring Interface_ as described in ExecuteRepositoryJob.  
+The _Update_ job is utilizing the build in delta mechanism of SAP IDM. This allows IDM to automatically delete privileges and privilege assignments in the database, if they have been deleted on the target system during the execution of the _Update Job_. If the execution fails, it is recommended to reset the delta in order to avoid malfunction of the job. If this is required to be done, the job “SAPC – [repository type] Reset Delta” needs to be executed from the _Administration and Monitoring Interface_ as described in ExecuteRepositoryJob.  
 
 * ![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158786872-92d5e476-ba15-4d5b-8411-23aba75272fb.png)  
 The _Update_ Job can be enabled to read modified user attributes (that have been changed locally on the backend system) into SAP IDM. This can be done in the pass that is writing the user data to the SAP IDM identity store (example for SAP AS ABAP: _WriteABAPUsers [modified]_). By default all attributes are configured in a way that only new entries will be written but already existing entries will not be updated. You have to enable each attribute (by removing the dot in front of the attribute) that is needed based on customer requirements.   
@@ -1073,7 +1073,7 @@ Inconsistencies related to license types can be corrected using transaction **/n
 Before connecting an SAP AS ABAP system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:  
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c07139a6/content.htm?frameset=/en/e1/312e41e4a34f09a43924c49ca30ea6/frameset.htm  
 #### Procedure
-1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://<host>:<port>/idm/admin) open the tab _System Configuration_.
+1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
 3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
 ![Bild Seite 39 -1](https://user-images.githubusercontent.com/92148547/158803041-d3b0ff5b-3308-481b-8b57-cb17b51be4cd.png)  
@@ -1168,7 +1168,7 @@ In the following section the repository type jobs are described in the order tha
 * _SAPC AS ABAP – Reconciliation Report_: This job compares the data between SAP IDM and the given backend system and creates an HTML based report showing the differences.    
 * _SAPC AS ABAP – Reset Delta_: This job resets the SAP IDM internal delta key information for the given backend system. It might be required after job failures occurred (for further information see chapter 5.1.3 - UpdateLoadJob).  
 
-It is recommended to execute the jobs from the administration interface (http(s)://<host>:<port>/idm/admin) as described in the following:  
+It is recommended to execute the jobs from the administration interface (http(s)://[host]:[port]/idm/admin) as described in the following:  
 1. Select the tab _System Configuration_.  
 2. Assure the item _Repositories_ are selected in the left pane.
 3. Select the repository job, which should be to be executed from the table in the upper middle section.
