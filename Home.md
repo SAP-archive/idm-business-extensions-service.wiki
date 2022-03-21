@@ -1262,8 +1262,8 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c071
 3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
 ![Bild Seite 45-1](https://user-images.githubusercontent.com/101656115/158847421-b21a55d8-9637-4ae9-b901-5d4eb316d8e1.png)   
 **Figure 16 - Create SAP AS Java Repository**  
-4. Select _SAPC_ASJavaDB_ from the selection menu in the popup window. Enter a name and a description for the repository to be created.   
-![Bild Seite 45-2](https://user-images.githubusercontent.com/101656115/158848105-391bae04-287e-4aba-b690-e62d8fc538dc.png)  
+4. Select _SAPC_ASJavaDB_ from the selection menu in the popup window. Enter a name and a description for the repository to be created.    
+![Figure 17](https://user-images.githubusercontent.com/101656115/159265421-561b3a0c-a079-4c0c-a1ce-50b2b32dbaa7.png)    
 **Figure 17 - Define SAP AS Java Repository**  
 5. Click _OK_.
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):      
