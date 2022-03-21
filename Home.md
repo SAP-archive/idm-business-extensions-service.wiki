@@ -802,6 +802,9 @@ On all other events like approval processes the notification process can be main
 
 Notification templates can be maintained in the Monitoring and Administration interface of SAP Identity Management in the tab _Message Template_. The template categories and templates created by the steps executed in UploadNotificationTemplates are visible here and can be adapted to project needs.  
 
+
+![3 2 5](https://user-images.githubusercontent.com/101656115/159237318-162ae387-ce74-4f1b-bd51-60cecbd9762f.PNG)  
+
 ![Bild Seite 28-1](https://user-images.githubusercontent.com/92148547/158781169-0aca7550-dce1-48b4-b29c-b55eda2e090f.png)  
 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158781197-07eedcc3-08b6-4f0f-920b-8560553cfd9c.png)   
