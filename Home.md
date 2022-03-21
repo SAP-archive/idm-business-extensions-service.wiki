@@ -1420,7 +1420,9 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c071
 
 4. Select _SAPC_SAPHANA_ from the selection menu in the popup window. Enter a name (length limitation of 6 characters when using Oracle as database) and a description for the repository to be created.  
 
-![Bild Seite 51-2](https://user-images.githubusercontent.com/101656115/158965206-df566841-6f22-4e05-994b-7f7274d9b192.png)  
+
+
+![Figure 22](https://user-images.githubusercontent.com/101656115/159266015-d66e902b-4daf-42f7-8504-4151921ff0d5.png)     
 **Figure 22 - Define SAP HANA Repository**  
 
 5. Click _OK_.  
