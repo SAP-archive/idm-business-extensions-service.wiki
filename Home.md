@@ -1079,11 +1079,8 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c071
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
 3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
-![Bild Seite 39 -1](https://user-images.githubusercontent.com/92148547/158803041-d3b0ff5b-3308-481b-8b57-cb17b51be4cd.png)   
-
-![Figure 10](https://user-images.githubusercontent.com/101656115/159242355-bcc0f20d-af4f-4a32-9cee-ae00a6705394.png)    
-
-
+![Figure 10](https://user-images.githubusercontent.com/101656115/159242355-bcc0f20d-af4f-4a32-9cee-ae00a6705394.png)      
+![Bild Seite 39 -1](https://user-images.githubusercontent.com/92148547/158803041-d3b0ff5b-3308-481b-8b57-cb17b51be4cd.png)     
 **Figure 10 - Create SAP AS ABAP Repository**  
 4. Select SAPC_ABAPSystem or SAPC_ABAPBusinessSuite from the selection menu in the popup window. Enter a name and a description for the repository to be created.    
 
