@@ -2215,7 +2215,8 @@ While the status information will show messages like who started the request whe
 
 Since the user does not get direct feedback about whether a job is running or not when creating a request object in UI, the only way to notify a user in case the job could not be executed because it is running already is to notify the user by mail. The according mail template created for that case is _SAPC_MASS_JOB_ERROR_.  
 
-![Bild Seite 76-1](https://user-images.githubusercontent.com/101656115/159012751-e3bda005-7926-4451-af39-b30b2d0c0498.png)  
+
+![8 1 2](https://user-images.githubusercontent.com/101656115/159459357-07b66e97-e3c0-419e-a76c-ccc845d3ef23.png)    
 
 ### 8.1.3 The Process / Workflow   
 1. Users are creating a request object in UI
