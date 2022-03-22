@@ -803,9 +803,7 @@ On all other events like approval processes the notification process can be main
 Notification templates can be maintained in the Monitoring and Administration interface of SAP Identity Management in the tab _Message Template_. The template categories and templates created by the steps executed in UploadNotificationTemplates are visible here and can be adapted to project needs.  
 
 
-![3 2 5](https://user-images.githubusercontent.com/101656115/159237318-162ae387-ce74-4f1b-bd51-60cecbd9762f.PNG)  
-
-![Bild Seite 28-1](https://user-images.githubusercontent.com/92148547/158781169-0aca7550-dce1-48b4-b29c-b55eda2e090f.png)  
+![3 2 5](https://user-images.githubusercontent.com/101656115/159237318-162ae387-ce74-4f1b-bd51-60cecbd9762f.PNG)     
 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158781197-07eedcc3-08b6-4f0f-920b-8560553cfd9c.png)   
 Own notification templates can be created as well if this is required. The context variable #MSG_TEMPLATE needs to be set to the name of the template (example: uSetContextVar("#MSG_TEMPLATE", "SAPC Report Result");). A detailed example of the adaption of notification templates and the usage of its context variables can be found here: http://scn.sap.com/community/idm/blog/2014/03/06/using-the-assignment-notification-template-for-non-assignment-messages.
@@ -1079,8 +1077,7 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c071
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
 3. Click the _Create_ button in the second level navigation and chose _Create New Repository_ from the pop up menu.   
-![Figure 10](https://user-images.githubusercontent.com/101656115/159242355-bcc0f20d-af4f-4a32-9cee-ae00a6705394.png)      
-![Bild Seite 39 -1](https://user-images.githubusercontent.com/92148547/158803041-d3b0ff5b-3308-481b-8b57-cb17b51be4cd.png)     
+![Figure 10](https://user-images.githubusercontent.com/101656115/159242355-bcc0f20d-af4f-4a32-9cee-ae00a6705394.png)           
 **Figure 10 - Create SAP AS ABAP Repository**  
 4. Select SAPC_ABAPSystem or SAPC_ABAPBusinessSuite from the selection menu in the popup window. Enter a name and a description for the repository to be created.    
 
