@@ -104,7 +104,7 @@ The purpose of this document is to describe the general configuration steps requ
 The SAP Provisioning Framework and its Schema are required to be installed on the Identity Management system before installing the content of this rapid deployment solution. In version SAP IDM 8.0 the SAP Provisioning Framework does not consist of only one single package but is a combination of several standard packages provided with the SAP IDM 8.0 standard product. 
 Following packages need to be installed (in the below order):
 * SAP Provisioning Framework:
-* http://help.sap.com/saphelp_nwidmic_80/helpdata/en/7a/a8af2aa16e4996973ad7df64b8b569/content.htm 
+* http://help.sap.com/saphelp_nwidmic_80/helpdata/en/7a/a8af2aa16e4996973ad7df64b8b569/content.htm (https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/d5774d3306174d869dadc6ec4453a258.html)     
   *  com.sap.idm.provisioning.engine
   *  com.sap.idm.util.notification
   *  com.sap.idm.connector.custom
