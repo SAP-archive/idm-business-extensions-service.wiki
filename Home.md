@@ -1083,7 +1083,7 @@ http://help.sap.com/saphelp_nwidmic_80/helpdata/en/9d/a17e94cf624066a5958322c071
 
 ![Figure 11](https://user-images.githubusercontent.com/101656115/159242418-e757feae-624f-472f-aa61-119f03a72f13.png)    
 **Figure 11 - Define SAP AS ABAP Repository**  
-5. Click _OK_.
+5. Click _OK_.   
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that are required to be maintained are described here (sections about repository constants):   
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/fe/47443874bb47a3b313c48cd68ad21c/content.htm.  
 7. Maintain additional (RDS specific) information as described in the table below:   
