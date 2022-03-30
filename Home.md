@@ -670,7 +670,7 @@ A notification framework is provided by SAP Identity Management allowing to send
 In addition to the standard notification abilities of the product, the rapid-deployment solution package comes with additional notification templates and abilities for further notification events that will be described in this section. 
 
 ### 3.2.1 Prerequisites  
-The notification settings of the standard product are set up and maintained correctly. In order to perform the required actions, please follow the steps on http://help.sap.com/saphelp_nwidmic_80/helpdata/en/66/b9be6cac10458b8bd5aeaae1ef276f/content.htm.   
+The notification settings of the standard product are set up and maintained correctly. In order to perform the required actions, please follow the steps on https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/66b9be6cac10458b8bd5aeaae1ef276f.html.    
 When using the IDM RDS package you have to consider carefully which notifications you want to use for which events during provisioning. There are lots of standard notifications provided by the standard SAP Provisioning Framework as described in above documentation.
 The notification package of the rapid-deployment solution is deployed on the system and the notification templates have been uploaded like described in Error! Reference source not found.
 
