@@ -659,7 +659,7 @@ Enter the following SQL statement or check and compare the existing one:
 **select Attr_ID, CAST(Attr_ID AS VARCHAR) || '/' ||  AttrName displayname from MXI_Attributes**  
 
 ### 3.1.11 Configure Password Policy  
-It is recommended to adapt password requirements according to the needs by the system landscape to be provisioned. To do so please follow the procedure described here: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/b7/27a46854e242e2859cf1061befb10f/content.htm.  
+It is recommended to adapt password requirements according to the needs by the system landscape to be provisioned. To do so please follow the procedure described here: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/9535d161ab0b42e6b1636472ef9d33e8.html.  
 
 ![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158773890-f2fdffe8-8859-4707-a1b2-cf6b2931f2a9.png)  
 The password policy has to be strong enough to cover the requirements of all systems to be provisioned. If the password policy is weaker than any system provisioned by SAP IDM, the provision actions might fail towards that system.  
