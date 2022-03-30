@@ -148,7 +148,7 @@ Import the identity store schema of the rapid-deployment solution:
 Import the rapid-deployment solution packages:
 1. Open Eclipse.
 2. Go to your identity store where you want to import the solution package.
-3. It is recommended to create a separate subfolder for the packages of the rapid-deployment solution as shown in the picture below: 
+3. It is recommended to create a separate subfolder for the packages of the rapid-deployment solution as shown in the picture below:   
 ![Bild Seite 10](https://user-images.githubusercontent.com/92148547/158568671-ba8b21a6-08d9-419e-80a6-577c1a18a95e.png)      
 **Figure 2 - Recommended Folder Structure in Eclipse - RDS**
 
