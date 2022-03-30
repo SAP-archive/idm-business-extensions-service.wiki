@@ -286,7 +286,7 @@ Other sub folders might be required later, if custom mass administration jobs ar
 ### 3.1.3 Setting IDM RDS Package Constants
 The following package constants are required to be maintained in the SAP IDM Administration and Monitoring interface. To do that, open the Administration and Monitoring interface (http(s)://[host]:[port]/idm/admin), change to tab System Configuration, select Packages in the left-hand pane, click Go (or filter first for your desired package) and select the package to set the constants as described below. Please be aware that you have to maintain constants of standard packages and IDM RDS packages.
 * **com.sap.idm.util.notification**: If you want to use E-Mail notification, please make sure you maintained the necessary details for the notification package of the standard SAP Provisioning Framework.
-A detailed explanation of the standard package constants can be found here https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/66b9be6cac10458b8bd5aeaae1ef276f.html?q=IDM%20RDS%20Package%20Constants%20E-Mail%20notification       
+A detailed explanation of the standard package constants can be found here https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/66b9be6cac10458b8bd5aeaae1ef276f.html           
 * **com.sap.rds.idm.core**: 
 
 <table>
