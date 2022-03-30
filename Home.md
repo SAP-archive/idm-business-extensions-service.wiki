@@ -1073,7 +1073,7 @@ Inconsistencies related to license types can be corrected using transaction **/n
 
 ### 5.2.5 Creating the SAP AS ABAP Repository
 Before connecting an SAP AS ABAP system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:    
-https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/8cab0b1b96b8492688f8e76114f347a6.html    
+https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html       
 #### Procedure
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
