@@ -600,24 +600,24 @@ For example if the global validity of a user gets extended, but the validity on 
 * MX_VALIDTO
 
 
-### 3.1.10 Check and Update Special Attribute Settings
+### 3.1.10 Check and Update Special Attribute Settings    
 The attributes SAPC_IDEN_TEMP_RESET_PW_REPOSITORIES and SAPC_IDEN_REPOSITORIES_DISABLED_UI contain a database-specific SQL statement, which, if necessary, has to be checked and adapted.
 In your identity store, choose the following navigation path: _Identity store schema_ → _Attributes_.
 Open the attribute _SAPC_IDEN_TEMP_RESET_PW_REPOSITORIES_ and choose the _Attribute values_ tab and choose SQL Query.
 Enter the following SQL statement or check and compare the existing one:  
 * For Microsoft SQL and Sybase ASE:     
 **select rep_name, CASE WHEN displayName = '' THEN rep_name ELSE (CASE WHEN displayName is null THEN rep_name ELSE displayName END) END as displayName from**  
-**(select rep_id, rep_name from mc_repository, mc_repository_vars where rep_id = Repository and varName = 'SAPC_REP_PRODUCTIVE' and VarValue = '1'**  
-**and rep_name in (SELECT SUBSTRING(attrname,8,30) FROM idmv_value_basic WHERE attrname LIKE 'ACCOUNT%' AND ATTRNAME NOT LIKE 'ACCOUNTMETA%' AND mskey = %USERMSKEY%)) as repName**  
-**LEFT JOIN**  
-**(select Repository as rep_id, VarValue as displayName from mc_repository_vars where VarName = 'SAPC_REP_DISPLAYNAME') as displayName**  
-**on repName.rep_id = displayName.rep_id**  
-**order by displayName**   
-* For Oracle and IBM DB2:    
+**(select rep_id, rep_name from mc_repository, mc_repository_vars where rep_id = Repository and varName = 'SAPC_REP_PRODUCTIVE' and VarValue = '1'**   
+**and rep_name in (SELECT SUBSTRING(attrname,8,30) FROM idmv_value_basic WHERE attrname LIKE 'ACCOUNT%' AND ATTRNAME NOT LIKE 'ACCOUNTMETA%' AND mskey = %USERMSKEY%)) as repName**   
+**LEFT JOIN**   
+**(select Repository as rep_id, VarValue as displayName from mc_repository_vars where VarName = 'SAPC_REP_DISPLAYNAME') as displayName**   
+**on repName.rep_id = displayName.rep_id**    
+**order by displayName**     
+* For Oracle and IBM DB2:     
 **select rep_name, CASE WHEN displayName = '' THEN rep_name ELSE (CASE WHEN displayName is null THEN rep_name ELSE displayName END) END as displayName from**  
 **(select rep_id, rep_name from mc_repository, mc_repository_vars where rep_id = Repository and varName = 'SAPC_REP_PRODUCTIVE' and VarValue = '1'**  
 **and rep_name in (SELECT SUBSTR(attrname,8,30) FROM idmv_value_basic WHERE attrname LIKE 'ACCOUNT%' AND ATTRNAME NOT LIKE 'ACCOUNTMETA%' AND mskey = %USERMSKEY%)) repName**  
-**LEFT JOIN**  
+**LEFT JOIN**   
 **(select Repository as rep_id, VarValue as displayName from mc_repository_vars where VarName = 'SAPC_REP_DISPLAYNAME') displayName**  
 **on repName.rep_id = displayName.rep_id**  
 **order by displayName**     
@@ -625,7 +625,7 @@ Enter the following SQL statement or check and compare the existing one:
 Repeat the above procedure for attribute _SAPC_IDEN_REPOSITORIES_DISABLED_UI_.
 Open the attribute _SAPC_IDEN_TEMP_JOB_GUID_ and choose the _Attribute values_ tab and choose SQL Query.  
 Enter the following SQL statement or check and compare the existing one:  
-* For Microsoft SQL and Sybase ASE: 
+* For Microsoft SQL and Sybase ASE:   
 **select jobs_.JobGuid,**  
   **CASE WHEN tasks_.TaskId is null AND jobs_.Repository is null  THEN CAST(jobs_.JobId as VARCHAR) + '/' + jobs_.Name**  
     **WHEN tasks_.TaskId is null AND jobs_.Repository is not null THEN CAST(jobs_.JobId as VARCHAR) + '/' + jobs_.Name + ' (' + jobs_.Repository + ')'**  
@@ -638,7 +638,7 @@ Enter the following SQL statement or check and compare the existing one:
 **LEFT JOIN**  
 **(select TaskId, TaskName, JobGuid from mxp_tasks where mcObsoletedGUID is null) tasks_**  
 **ON jobs_.JobGuid = tasks_.JobGuid**       
-* For Oracle and IBM DB2:
+* For Oracle and IBM DB2:   
 **select jobs_.JobGuid,**    
   **CASE WHEN tasks_.TaskId is null AND jobs_.Repository is null  THEN CAST(jobs_.JobId as VARCHAR(255)) || '/' || jobs_.Name**  
     **WHEN tasks_.TaskId is null AND jobs_.Repository is not null THEN CAST(jobs_.JobId as VARCHAR(255)) || '/' || jobs_.Name || ' (' || jobs_.Repository || ')'**    
@@ -653,9 +653,9 @@ Enter the following SQL statement or check and compare the existing one:
 **ON jobs_.JobGuid = tasks_.JobGuid**    
 Open the attribute _MX_MODIFYTASK_ATTR_ and choose the _Attribute values_ tab and choose SQL Query.
 Enter the following SQL statement or check and compare the existing one:  
-* For Microsoft SQL and Sybase ASE:
+* For Microsoft SQL and Sybase ASE:    
 **select Attr_ID, CAST(Attr_ID AS VARCHAR) + '/' +  AttrName displayname from MXI_Attributes**  
-* For Oracle and IBM DB2:
+* For Oracle and IBM DB2:    
 **select Attr_ID, CAST(Attr_ID AS VARCHAR) || '/' ||  AttrName displayname from MXI_Attributes**  
 
 ### 3.1.11 Configure Password Policy  
