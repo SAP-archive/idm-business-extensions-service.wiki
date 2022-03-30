@@ -886,7 +886,7 @@ Typical examples for such modifications are:
 
 ## 4.5 SAP SuccessFactors   
 To use SAP SuccessFactors as your source system please follow the configuration steps of the standard documentation:
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/bc/7c98740824425494df38ec8a428e97/content.htm?frameset=/en/f9/0d3de3dc0f47c6bbcc17c4e83f27f7/frameset.htm
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/bc7c98740824425494df38ec8a428e97.html    
 
 ## 4.6 Text File Based Upload  
 If you want to use a text file as the source of user / identity information (for instance based on the file extract from another system that cannot easily be integrated directly with SAP IDM) you can either use and adapt the already existing IDM RDS mass administration job SAPC Identity Upload – Creation or you have to create the respective upload job(s) yourself.   
