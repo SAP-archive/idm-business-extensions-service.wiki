@@ -846,7 +846,7 @@ When you are using the RDS notifications you should disable the respective stand
 # 4 System Connectivity - Source Systems
 ## 4.1 SAP HCM Integration  
 If you want to connect an SAP HCM System as your source system for personnel records being loaded as identity data into the SAP IDM system you have to configure the integration based on the standard SAP Provisioning Framework and following the standard documentation available at:
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/0c/0075a4a025422587257d16b22461ea/content.htm?frameset=/en/66/b9be6cac10458b8bd5aeaae1ef276f/frameset.htm  
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/0c0075a4a025422587257d16b22461ea.html      
 * ![Leuchte](https://user-images.githubusercontent.com/92148547/158781197-07eedcc3-08b6-4f0f-920b-8560553cfd9c.png)  
 It is possible to handle the persons of the HCM system and the SU01 ABAP users separately. This might be necessary if not all persons have an SU01 account on the HCM system. This can be achieved by creating two separate repositories, one representing the HCM system (must be of type ABAP Business Suite) and one representing the underlying ABAP stack for the SU01 users, whereby the constant _NO_USER_ACCOUNT_ is set to 1 on the repository representing the HCM system.  
 * ![Leuchte](https://user-images.githubusercontent.com/92148547/158781197-07eedcc3-08b6-4f0f-920b-8560553cfd9c.png)  
