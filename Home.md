@@ -833,7 +833,7 @@ In order to activate the notification on job results, link the script _sapc_send
 ### 3.2.8 SAP PF Notifications  
 The standard notifications of the SAP Provisioning Framework can be used and might be combined with the IDM RDS package notification for the Password Reset scenario.
 An overview about the SAP IDM standard notifications is available at the following link:
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/66/b9be6cac10458b8bd5aeaae1ef276f/content.htm?frameset=/en/b0/7ffcc98fc24bb4aa7079da64754126/frameset.htm
+http://help.sap.com/saphelp_nwidmic_80/helpdata/en/66/b9be6cac10458b8bd5aeaae1ef276f/content.htm?frameset=/en/b0/7ffcc98fc24bb4aa7079da64754126/frameset.htm[NICHT MEHR GÜLTIG]
 When you are using the RDS notifications you should disable the respective standard notification (_NOTIFYEVENT_PASSWORD_CHANGED_ --> _PF Changed password notification_).  
 
 
