@@ -997,7 +997,7 @@ The subsequent sections in this guide contain detailed information about setting
 Please make yourself familiar with the restrictions that apply to all connectors and to SAP AS ABAP connector only.    
 Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm  
 Restrictions for SAP AS ABAP System Connectors:
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/20/14e54bf1e2424dbd70e1b51fab6cd3/content.htm  
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e18645dd31a44bdd95b0148cab621415.html?q=Restrictions%20Connectors    
  
 ### 5.2.2 Repository Type ABAP and ABAP Business Suite  
 Repository types are similar to what was called repository templates in previous versions of SAP Identity Management.    
