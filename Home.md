@@ -990,13 +990,13 @@ The list of system specific attributes that are created and supported by the sta
 
 ## 5.2 Connecting an SAP AS ABAP System
 ### 5.2.1 General Information 
-The connectivity to an SAP AS ABAP system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
+The connectivity to an SAP AS ABAP system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:    
 https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/0c0075a4a025422587257d16b22461ea.html    
 
 The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.
 Please make yourself familiar with the restrictions that apply to all connectors and to SAP AS ABAP connector only.    
-Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm  
-Restrictions for SAP AS ABAP System Connectors:
+Restrictions that Apply to All Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e54b384d2cc14813891fb687bbe3d587.html 
+Restrictions for SAP AS ABAP System Connectors:    
 https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e18645dd31a44bdd95b0148cab621415.html?q=Restrictions%20Connectors    
  
 ### 5.2.2 Repository Type ABAP and ABAP Business Suite  
