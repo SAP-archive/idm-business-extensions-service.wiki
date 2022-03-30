@@ -1067,7 +1067,8 @@ If these inconsistencies are not corrected, the initial load job will still run,
 * Users are assigned to license types that do not exist anymore in the back-end system
 * Users are assigned to roles that do not exist anymore in the back-end system
 * Users have the same role assigned several times with overlapping assignment dates  
-Inconsistencies related to role assignments can be corrected as described here http://help.sap.com/saphelp_nwidmic_80/helpdata/en/8c/ab0b1b96b8492688f8e76114f347a6/content.htm.  
+Inconsistencies related to role assignments can be corrected as described here   
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/8cab0b1b96b8492688f8e76114f347a6.html.   
 Inconsistencies related to license types can be corrected using transaction **/nUSMM**.  
 
 ### 5.2.5 Creating the SAP AS ABAP Repository
