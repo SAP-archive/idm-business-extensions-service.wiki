@@ -113,7 +113,7 @@ Following packages need to be installed (in the below order):
   *  com.sap.idm.forms.default
   *  com.sap.idm.forms.html5 
 
-Further explanations about the package structure of the SAP Provisioning Framework you can find here: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/19/0596659b1245399f0fed52b4349154/content.htm?frameset=/en/19/0596659b1245399f0fed52b4349154/frameset.htm.
+Further explanations about the package structure of the SAP Provisioning Framework you can find here: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/70eccbc893664d73943763ac82fcc634.html?q=SAP%20Provisioning%20Framework.
 It is recommended to put all the packages of the SAP Provisioning Framework into a subfolder like shown on the picture below.
 
 ![Bild Seite 9](https://user-images.githubusercontent.com/92148547/158562907-aab80b2b-8ce9-4533-93c2-541f823706ef.png)  
