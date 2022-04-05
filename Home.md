@@ -1266,7 +1266,7 @@ https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8e
 **Figure 17 - Define SAP AS Java Repository**  
 5. Click _OK_.
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):      
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f5/b72224836b41d19a70d99adf498cac/content.htm    
+https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/f5b72224836b41d19a70d99adf498cac.html    
 7. Maintain additional (RDS specific) information as described in the table below:     
 <table>
 <tbody>
