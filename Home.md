@@ -1355,13 +1355,13 @@ It is mandatory to schedule those jobs for every repository. Follow the instruct
 ## 5.4 Connecting an SAP HANA System
 ### 5.4.1 General Information  
 The connectivity to an SAP HANA system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/93/831fcc0ff044c78a0ad718ac9472be/content.htm?frameset=/en/f9/0d3de3dc0f47c6bbcc17c4e83f27f7/frameset.htm   
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/0c0075a4a025422587257d16b22461ea.html      
    
 The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.    
 Please make yourself familiar with the restrictions that apply to all connectors and to SAP HANA connector only.    
-Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm    
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e54b384d2cc14813891fb687bbe3d587.html        
 Restrictions for SAP HANA System Connectors:     
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d1/ce4aa1928d4942b901dc2ba27261a7/content.htm    
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/d1ce4aa1928d4942b901dc2ba27261a7.html      
 
 
 ### 5.4.2 Preparation Steps
