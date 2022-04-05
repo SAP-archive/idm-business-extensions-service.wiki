@@ -2002,7 +2002,7 @@ It is mandatory to schedule those jobs for every repository. Follow the instruct
 
 # 6 Approval Configuration  
 Details about the handling of approval workflows of the SAP IDM product can be found at:    
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/aa/8d53c32c224b0e8fb0d8ad028cf629/frameset.htm   
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/2e1a24b0cde9419bbc448a184edcdfcc.html     
 
 ## 6.1 Approval Workflows of IDM RDS Package  
 The following default approval workflows are available as part of the IDM RDS Package (contained in package _com.sap.rds.idm.approval_):   
