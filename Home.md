@@ -2075,8 +2075,8 @@ More complex settings can be done based on custom jobs depending on the special 
 
 ## 6.4 Configuration of Approval Steps  
 If needed you can configure the respective approval steps based on your requirements. Configurable options are based on the standard IDM approval task settings. More details can be found in the standard documentation:    
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/20/01b506b8a64188adcbaa8b8087264d/frameset.htm    
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e8/9a447e443348f4a8a46191c26753ff/content.htm    
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/a8554eb9880f42fab87de8091a940659.html      
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/bd94d09608cc49a0945388042505397d.html       
 
 
 
