@@ -1226,13 +1226,13 @@ It is mandatory to schedule those jobs for every repository. Follow the instruct
 ## 5.3 Connecting an SAP AS Java System
 ### 5.3.1 General Information
 
-The connectivity to an SAP AS Java system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f9/0d3de3dc0f47c6bbcc17c4e83f27f7/content.htm   
+The connectivity to an SAP AS Java system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:     
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/0c0075a4a025422587257d16b22461ea.html
   
 The subsequent sections in this guide contains detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.   
 Please make yourself familiar with the restrictions that apply to all connectors and to SAP AS Java connector only.   
-Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm   
-Restrictions for SAP AS Java System Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e1/8645dd31a44bdd95b0148cab621415/content.htm    
+Restrictions that Apply to All Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e54b384d2cc14813891fb687bbe3d587.html       
+Restrictions for SAP AS Java System Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e18645dd31a44bdd95b0148cab621415.html      
 
 ### 5.2.3 Preparation Steps  
 To connect to an AS Java system, you need a technical user that is used to establish the connection. This technical user should only have the necessary authorizations in the back-end system. As of AS Java Release 6.40, the appropriate authorizations are provided with the UME action _UME.Spml_Write_Action_. There is also an action called _UME.Spml_Read_Action_ for read-only access. Prior to Release 6.40, the action to use is _MANAGE_ALL_COMPANIES_.  
