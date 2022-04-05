@@ -1511,13 +1511,13 @@ It is mandatory to schedule those jobs for every repository. Follow the instruct
 ## 5.5 Connecting an SAP SuccessFactors System   
 ### 5.5.1 General Information    
 The connectivity to a SuccessFactors system is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:    
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/bc/7c98740824425494df38ec8a428e97/content.htm?frameset=/en/93/831fcc0ff044c78a0ad718ac9472be/frameset.htm     
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/0c0075a4a025422587257d16b22461ea.html    
  
 The subsequent sections in this guide contain detailed information about settings specific to this solution package. When going through these steps, the reader is assumed to be familiar with the standard SAP Provisioning Framework.    
 Please make yourself familiar with the restrictions that apply to all connectors and to SuccessFactors connector only.    
-Restrictions that Apply to All Connectors: http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e5/4b384d2cc14813891fb687bbe3d587/content.htm    
+Restrictions that Apply to All Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e54b384d2cc14813891fb687bbe3d587.html    
 Restrictions for SuccessFactors System Connectors:     
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e4/0b642f525947c79bd5c3bb3b40750b/content.htm     
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e40b642f525947c79bd5c3bb3b40750b.html        
 
 The whole configuration for the SuccessFactors connector is based in the standard SAP IDM functionality and documentation. Therefore no additional documentation is provided within this document.    
 
