@@ -1389,7 +1389,7 @@ _HANA Catalog Roles_ are also called _HANA Runtime Roles_ in the SAP IDM documen
 If you need to provision assignments to HANA System Privileges you have to enhance the permissions of the technical connection user. This user needs to be assigned to each HANA System Privilege that should be used and must have the flag “_Grantable to other users and roles_” enabled.   
 
 More details can be found in this chapter of the official SAP IDM 8.0 documentation:   
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/e7/5973d32b174ed7a2107dd5c680d1fb/content.htm   
+https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/93831fcc0ff044c78a0ad718ac9472be.html      
 
 **Procedure**   
 
