@@ -1565,7 +1565,7 @@ https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8e
 
 5. Click _OK_.  
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):    
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/d8/032660e11849978a2ba2675b5dd719/content.htm.    
+https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/d8032660e11849978a2ba2675b5dd719.html       
 7. Maintain additional (RDS specific) information as described in the table below:
 
 
