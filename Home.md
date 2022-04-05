@@ -1425,7 +1425,7 @@ https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8e
 
 5. Click _OK_.  
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that are required to be maintained are described here (sections about repository constants):       
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/04/7fbe4916174a25b59e694d00555760/content.htm?frameset=/en/f5/b72224836b41d19a70d99adf498cac/frameset.htm     
+https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/047fbe4916174a25b59e694d00555760.html         
 
 
 * ![Ausrufezeichen](https://user-images.githubusercontent.com/101656115/158965343-929396f9-4f8e-4f39-aced-4629c70c8692.png)  
