@@ -1234,7 +1234,7 @@ Please make yourself familiar with the restrictions that apply to all connectors
 Restrictions that Apply to All Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e54b384d2cc14813891fb687bbe3d587.html       
 Restrictions for SAP AS Java System Connectors: https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/e18645dd31a44bdd95b0148cab621415.html      
 
-### 5.2.3 Preparation Steps  
+### 5.3.2 Preparation Steps  
 To connect to an AS Java system, you need a technical user that is used to establish the connection. This technical user should only have the necessary authorizations in the back-end system. As of AS Java Release 6.40, the appropriate authorizations are provided with the UME action _UME.Spml_Write_Action_. There is also an action called _UME.Spml_Read_Action_ for read-only access. Prior to Release 6.40, the action to use is _MANAGE_ALL_COMPANIES_.  
 
 #### Procedure  
