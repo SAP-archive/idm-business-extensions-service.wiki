@@ -1859,7 +1859,7 @@ sapc_recon_%$REP.$NAME%_*</td>
 
 
 
-## 5.9 Connecting an SAP AS Java System
+## 5.9 Using SCIM Connector to add
 ### 5.9.1 General Information
 
 The connectivity to an SAP SCIM Connector is based on the standard SAP Provisioning Framework containing specific enhancements. For the general usage of the SAP Provisioning Framework, you can refer to the standard documentation that describes the architecture, technical overview, and detailed configuration of SAP Provisioning Framework here:  
