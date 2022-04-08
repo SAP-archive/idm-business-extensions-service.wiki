@@ -1074,7 +1074,7 @@ Inconsistencies related to license types can be corrected using transaction **/n
 
 ### 5.2.5 Creating the SAP AS ABAP Repository
 Before connecting an SAP AS ABAP system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:    
-https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html       
+https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94cf624066a5958322c07139a6.html         
 #### Procedure
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
@@ -1253,7 +1253,7 @@ Creating the service user:
 
 ### 5.3.3 Creating the SAP AS Java Repository  
 Before connecting an SAP AS Java system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
-https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html   
+https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94cf624066a5958322c07139a6.html     
 
 #### Procedure
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
@@ -1408,7 +1408,7 @@ GRANT EXECUTE ON REVOKE_APPLICATION_PRIVILEGE TO [name of technical user];
 
 ### 5.4.3 Creating the SAP HANA Repository  
 Before connecting an SAP HANA system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
-https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html  
+https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94cf624066a5958322c07139a6.html     
 **Procedure**   
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
 2. Make sure _Repositories_ is selected in the left hand pane of the screen.
@@ -1548,7 +1548,7 @@ Before you can connect a Microsoft Active Directory / LDS system to SAP Identity
 
 ### 5.6.3 Creating the AD / LDS Repository   
 Before connecting a Microsoft Active Directory / LDS system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:     
-https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html      
+https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94cf624066a5958322c07139a6.html         
 
 ### Procedure    
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
@@ -1889,7 +1889,7 @@ Creating the service user:
 
 ### 5.9.3 Creating the SAP AS Java Repository  
 Before connecting an SAP AS Java system to SAP Identity Management, the notes and remarks on the official help page regarding creation of repositories should be considered. This information can be found here:   
-https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/37f3fad8efb94789b711125c46da74e3.html   
+https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94cf624066a5958322c07139a6.html       
 
 #### Procedure
 1. In the _Administration and Monitoring_ interface for Identity Management (http(s)://[host]:[port]/idm/admin) open the tab _System Configuration_.
