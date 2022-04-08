@@ -2525,7 +2525,8 @@ In order to upload the rule file, execute a mass administration job as described
 
 # 10 Transport   
 Details about the transport of SAP IDM configurations from the DEVELOPMENT system to the CONSOLIDATION system and finally to the PRODUCTION system can be found in the standard documentation:      
-http://help.sap.com/saphelp_nwidmic_80/helpdata/en/6a/4a929e683b496fbadd0307d8a6286b/content.htm?frameset=/en/d2/322e5c6b784e8ca315a8d7cbc1bc5d/frameset.htm     
+   
+        
 
 ## 10.1 Considerations Regarding System Specific Attributes
 The IDM RDS package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
