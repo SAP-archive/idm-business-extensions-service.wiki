@@ -128,14 +128,14 @@ The solution package contains the following file structure (which is referenced 
   *  Contains new views and stored procedures for Microsoft SQL Server and Oracle
 ![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158563458-ebc29655-8d8e-4979-9064-289753c4290e.png)
 Please have a look at SAP note 2297163 - SAP NetWeaver Identity Management rapid-deployment solution V2.80 (IDM 8.0) (https://launchpad.support.sap.com/#/notes/1691375/E) for more details on database specific limitations and specialties. 
-* RDS Configuration Packages 
+* BE Configuration Packages 
   *  Contains the files needed for the import of the solution package into your system 
 * Templates 
   *  Contains various templates shipped with the solution package, such as e-mail notification templates, and *.csv file templates for the upload jobs 
 * Examples 
   *  Contains *.csv upload files with sample data 
 
-## 2.3 Import the IDM RDS Packages 
+## 2.3 Import the IDM BE Packages 
 In this step, you import the following files into your SAP Identity Management system: 
 * _IDM_80_Identity_Store_Schema_v[xx].idmschema_
 Import the identity store schema of the rapid-deployment solution: 
@@ -150,7 +150,7 @@ Import the rapid-deployment solution packages:
 2. Go to your identity store where you want to import the solution package.
 3. It is recommended to create a separate subfolder for the packages of the rapid-deployment solution as shown in the picture below:   
 ![Bild Seite 10](https://user-images.githubusercontent.com/92148547/158568671-ba8b21a6-08d9-419e-80a6-577c1a18a95e.png)      
-**Figure 2 - Recommended Folder Structure in Eclipse - RDS**
+**Figure 2 - Recommended Folder Structure in Eclipse - BE**
 
 4. In the context menu of the (sub-) folder where you want to import the packages, choose _Import_...
 5. Select the packages to import and repeat the process for all required packages in the following order:
@@ -262,7 +262,7 @@ The _Status Filter_ setting allows you to see assignments that are not in status
 
 ### 3.1.2 Initial Configuration of Folder Structure
 
-To be able to execute mass administration jobs and certain system setup jobs, it is required to create folders in the file system that the dispatcher can access and configure the package constants of package com.sap.rds.idm.mass.administration accordingly (see section 3.1.3 SettingIDMRDSPackageConstants)
+To be able to execute mass administration jobs and certain system setup jobs, it is required to create folders in the file system that the dispatcher can access and configure the package constants of package com.sap.rds.idm.mass.administration accordingly (see section 3.1.3 SettingIDMBEPackageConstants)
 
 1. Create a folder in your file system for file downloads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, D:\IDM_WORKAREA\DOWNLOAD)
 2. Create a folder in your file system for file uploads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, D:\IDM_WORKAREA\UPLOAD)
@@ -283,8 +283,8 @@ Be aware of the different syntax of file system paths on Windows and UNIX based 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158579371-549d32d0-73f2-4e82-b6ad-369cde50e0ca.png)     
 Other sub folders might be required later, if custom mass administration jobs are created for other entry types (more about custom mass administration jobs in section).
 
-### 3.1.3 Setting IDM RDS Package Constants
-The following package constants are required to be maintained in the SAP IDM Administration and Monitoring interface. To do that, open the Administration and Monitoring interface (http(s)://[host]:[port]/idm/admin), change to tab System Configuration, select Packages in the left-hand pane, click Go (or filter first for your desired package) and select the package to set the constants as described below. Please be aware that you have to maintain constants of standard packages and IDM RDS packages.
+### 3.1.3 Setting IDM BE Package Constants
+The following package constants are required to be maintained in the SAP IDM Administration and Monitoring interface. To do that, open the Administration and Monitoring interface (http(s)://[host]:[port]/idm/admin), change to tab System Configuration, select Packages in the left-hand pane, click Go (or filter first for your desired package) and select the package to set the constants as described below. Please be aware that you have to maintain constants of standard packages and IDM BE packages.
 * **com.sap.idm.util.notification**: If you want to use E-Mail notification, please make sure you maintained the necessary details for the notification package of the standard SAP Provisioning Framework.
 A detailed explanation of the standard package constants can be found here https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/66b9be6cac10458b8bd5aeaae1ef276f.html           
 * **com.sap.rds.idm.core**: 
@@ -299,7 +299,7 @@ A detailed explanation of the standard package constants can be found here https
 <tr style="height: 63px;">
 <td style="height: 63px;">&nbsp;SAPC_MASTER_IDS_ID</td>
 <td style="height: 63px;">&nbsp;1</td>
-<td style="height: 63px;">ID of Master Identity&nbsp; Store for IDM RDS&nbsp; Package</td>
+<td style="height: 63px;">ID of Master Identity&nbsp; Store for IDM BE&nbsp; Package</td>
 </tr>
 <tr style="height: 83px;">
 <td style="height: 83px;">&nbsp;SAPC_LOG_LEVEL</td>
@@ -318,7 +318,7 @@ A detailed explanation of the standard package constants can be found here https
 </tr>
 <tr style="height: 43px;">
 <td style="height: 43px;">&nbsp;SAPC_ERROR_MAIL_ORIGINATOR</td>
-<td style="height: 43px;">&nbsp;SAP IDM RDS 8.0 &lt;donotreply@yourcompany.com&gt;</td>
+<td style="height: 43px;">&nbsp;SAP IDM BE 8.0 &lt;donotreply@yourcompany.com&gt;</td>
 <td style="height: 43px;">SMTP Settings for error mail notifications (only required if error mail notification is to be used)</td>
 </tr>
 <tr style="height: 23px;">
@@ -340,7 +340,7 @@ A detailed explanation of the standard package constants can be found here https
 <tr>
 <td>SAPC_ADMINISTRATOR_USER_NAME&nbsp;</td>
 <td>&nbsp;Administrator</td>
-<td>The name of the development administrator user (only single value is supported here; if more administrative users need to be setup this has to be done after RDS system setup)</td>
+<td>The name of the development administrator user (only single value is supported here; if more administrative users need to be setup this has to be done after BE system setup)</td>
 </tr>
 </tbody>
 </table>    
@@ -411,7 +411,7 @@ The result of the job is:
 * UI from access privileges for the config item related forms are created. 
 
 Execute the job _SAPC - Create Minimum Data_ to create basic data required for next steps. 
-6. Copy the file _SAPC_Form_Privileges.csv_ from the RDS templates folder to the _UPLOAD_ folder created in step 3.1.2.
+6. Copy the file _SAPC_Form_Privileges.csv_ from the BE templates folder to the _UPLOAD_ folder created in step 3.1.2.
 7. Go to the Monitoring and Administration Interface (http(s)://[host]:[port]/idm/admin) and chose tab _System Configuration_.
 8. In the left hand pane select _Packages_ and search for package _com.sap.rds.idm.system.administration_.
 9. In the lower section of the page select the tab _Jobs_.
@@ -428,7 +428,7 @@ Execute the job _SAPC - Create Minimum Data_ to create basic data required for n
   *  SAPC_IDM_ESCALATION_APPROVERS
   *  SAPC_IDM_REPORT_ALL
   *  SAPC_IDM_SYSTEM_ADMINISTRATORS
-  *  The privileges granting access to the RDS Forms will be created (_SAPC_PRIV:FORM_:*) and assigned to the roles SAPC_IDM_ADMINISTRATORS and SAPC_IDM_SYSTEM_ADMINISTRATORS 
+  *  The privileges granting access to the BE Forms will be created (_SAPC_PRIV:FORM_:*) and assigned to the roles SAPC_IDM_ADMINISTRATORS and SAPC_IDM_SYSTEM_ADMINISTRATORS 
 
 **Upload Default Translation Texts**   
 In order to set translation texts for attributes created in the schema only at runtime, when a system is being connected to Identity Management (for example License Type – HCM as the English display value for the license type attribute for the repository HCM), it is necessary to upload a set of predefined translation values into the database.
@@ -437,7 +437,7 @@ In order to set translation texts for attributes created in the schema only at r
 The translation texts can be adapted in the file mentioned below before being uploaded into the database. 
 
 Execute the job SAPC – Upload Default Translation Texts for System Spec Attributes in order to have language translation templates in the database, which will be used later when the systems are connected.
-1. Copy the file _SAPC_Translations_Upload_SystemSpecificAttributes.csv_ from the templates delivered with the RDS to the folder [your upload]\TRANSLATION and adapt it if necessary (for example if further languages are required).
+1. Copy the file _SAPC_Translations_Upload_SystemSpecificAttributes.csv_ from the templates delivered with the BE to the folder [your upload]\TRANSLATION and adapt it if necessary (for example if further languages are required).
 2. Navigate to the jobs of the package _com.sap.rds.idm.system.administration_ as shown in Figure 4 - Run Job from Admin UI.
 3. Select the job _SAPC Upload Default Translation Texts for System Spec Attributes_ and click _Run Now_.
 4. Check the job log for potential issues. 
@@ -453,21 +453,21 @@ The notification templates of the IdM Business Extensions Service are supposed t
 
 ![Bild Seite 17](https://user-images.githubusercontent.com/92148547/158607059-0f05a0f0-23ae-4f5e-9db4-c919319d6506.png)
 
-The former RDS comes with its own notification templates and its own template class. Those templates must be uploaded.
+The former BE comes with its own notification templates and its own template class. Those templates must be uploaded.
 1. Copy the file _SAPC_NotificationTemplateImport.csv_ from the folder Templates\NOTIFICATION to the NOTIFICATION folder in your upload folder, created in step 3.1.2.
 2. Navigate to the jobs of the package _com.sap.rds.idm.system.administration_ as shown in Figure 4 - Run Job from Admin UI.
 3. Select the job _SAPC Import Notification Templates_ and click _Run Now_.
 4. Check the job log for potential issues.
 
 **Upload Attribute Help Data**    
-Certain attributes in the schema require value help information in the database. The job _SAPC Read AttrValueHelp_ can be utilized to upload value help information for the attributes of the RDS and can also be used to upload custom attribute value help information, for custom attributes.
+Certain attributes in the schema require value help information in the database. The job _SAPC Read AttrValueHelp_ can be utilized to upload value help information for the attributes of the BE and can also be used to upload custom attribute value help information, for custom attributes.
 1. Log in to SAP Identity Management User Interface (IDM UI on http(s)://[J2EE-host]:[J2EE-port]/idm) and chose the Manage tab entry type SAPC Request.
-2. Click the Create… button and chose the task Create Mass Administration Request from folder Mass Administration Forms (RDS). Click on Chose Task.
+2. Click the Create… button and chose the task Create Mass Administration Request from folder Mass Administration Forms (BE). Click on Chose Task.
 
 ![Bild Seite 18-1](https://user-images.githubusercontent.com/92148547/158608093-f0432887-2c8e-4b95-8380-144a960a4635.png)   
 **Figure 5 - Run Mass Administration Job II**
 
-3. In the opened form enter a description (for example Upload Value Help for RDS Initial Configuration). Choose activity SAPC Attribute Value Help – Upload. Click on _Choose File_ and select the file _SAPC_attrValueHelp.csv_ from the templates delivered with the RDS. Click the _Save_ button. 
+3. In the opened form enter a description (for example Upload Value Help for BE Initial Configuration). Choose activity SAPC Attribute Value Help – Upload. Click on _Choose File_ and select the file _SAPC_attrValueHelp.csv_ from the templates delivered with the BE. Click the _Save_ button. 
 
 ![Bild Seite 18-2](https://user-images.githubusercontent.com/92148547/158608529-984b3b0a-e89b-4ed8-be61-01be81a6a238.png)  
 **Figure 6 - Run Mass Administration Job II**
@@ -480,13 +480,13 @@ Certain attributes in the schema require value help information in the database.
 
 ### 3.1.5 Import Additional Configuration Packages
 After the necessary roles and users have been created by the job SAPC – Create Minimum Data, you can import the remaining necessary packages. Those are:
-* **com.sap.rds.forms.default**: All IDM RDS package forms for the SAP Identity SAP IDM UI.
+* **com.sap.rds.forms.default**: All IDM BE package forms for the SAP Identity SAP IDM UI.
 
 ![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158611140-05438149-929a-4392-9a51-9a5b3e333f76.png)   
    Maintain constant SAPC_NOTIFICATION_TEMP_FOLDER of that package in order to be able to send mail attachments like report results.
    Maintain constant SAPC_SEND_PW_RESET_NOTIFICATION of that package. If this constant is flagged true, a mail will be send to the person, a password 
    reset has been requested for. It is recommend to be disabled if it is planned to use the standard notifications. The difference between standard 
-   notification mails and the RDS mail is that the RDS mail is one collective mail for all repositories, send at the time of requesting password reset, 
+   notification mails and the BE mail is that the BE mail is one collective mail for all repositories, send at the time of requesting password reset, 
    while the standard password reset notification is send after a successful password reset has been executed for a certain system. Nevertheless it is 
    possible to use both notifications in parallel.
 
@@ -508,10 +508,10 @@ IDM 8.0 Web UI for Admin:  http(s)://[SAP Netweaver Java Server]:[port]/idm/admi
 
 ### 3.1.7 Import of Database enhancements  
 There are two enhancements delivered with the rapid-deployment solution that you may need to import into your database. Determine which of those you need by the explanation below and perform the steps described next for the ones needed in your implementation:
-* **Database View _SAPC_LINK_EXT_HYBRID_**: A view that allows you to analyze user to privilege assignments in an enhanced view that shows not only assignments the user has, but also where the assignments are inherited from. This information is not visible in the standard idmv_link_* views. This view is not required for any of the RDS functionality but recommended to be used for data analysis and custom reporting.  
+* **Database View _SAPC_LINK_EXT_HYBRID_**: A view that allows you to analyze user to privilege assignments in an enhanced view that shows not only assignments the user has, but also where the assignments are inherited from. This information is not visible in the standard idmv_link_* views. This view is not required for any of the BE functionality but recommended to be used for data analysis and custom reporting.  
 * **Stored Procedure _SAPC_MC_REPOSITORY_DELETE_**: A stored procedure allowing IDM to call standard procedure _mc_repository_delete_ in order to allow job SAPC Removal of Repository to delete a repository.  
 * **Stored Procedure _SAPC_MXP_ATTR_DELETE_**: A stored procedure allowing IDM to call standard procedure _mxp_attr_delete_ in order to allow job SAPC Removal of Repository to delete system specific attributes.  
-* **Stored Procedure _sapc_mxp_xadd_link_audit_**: A stored procedure allowing the IDM RDS Approval Framework to store additional auditing information while executing the approval process. It is called in the processes _SAPC – Write Link Audit Information_: * as shown in the picture below.  
+* **Stored Procedure _sapc_mxp_xadd_link_audit_**: A stored procedure allowing the IDM BE Approval Framework to store additional auditing information while executing the approval process. It is called in the processes _SAPC – Write Link Audit Information_: * as shown in the picture below.  
 
 ![Bild Seite 20](https://user-images.githubusercontent.com/92148547/158621435-bd54b897-9af8-4b15-aca9-74f5cef16dee.png)  
 **Figure 7 - Usage of Procedure sapc_mxp_xadd_link_audit** 
@@ -671,7 +671,7 @@ In addition to the standard notification abilities of the product, the rapid-dep
 
 ### 3.2.1 Prerequisites  
 The notification settings of the standard product are set up and maintained correctly. In order to perform the required actions, please follow the steps on https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/93fad949aca04b829dc4cf91c69dea95.html.    
-When using the IDM RDS package you have to consider carefully which notifications you want to use for which events during provisioning. There are lots of standard notifications provided by the standard SAP Provisioning Framework as described in above documentation.
+When using the IDM BE package you have to consider carefully which notifications you want to use for which events during provisioning. There are lots of standard notifications provided by the standard SAP Provisioning Framework as described in above documentation.
 The notification package of the rapid-deployment solution is deployed on the system and the notification templates have been uploaded like described in Error! Reference source not found.
 
 ### 3.2.2 Maintain the error notification constants of package com.sap.rds.idm.core as described in section Changing Settings of Standard Attributes
@@ -763,7 +763,7 @@ The _Status Filter_ setting allows you to see assignments that are not in status
 
 ### 3.2.3 Initial Configuration of Folder Structure  
 
-To be able to execute mass administration jobs and certain system setup jobs, it is required to create folders in the file system that the dispatcher can access and configure the package constants of package com.sap.rds.idm.mass.administration accordingly (see section 3.1.3 SettingIDMRDSPackageConstants).  
+To be able to execute mass administration jobs and certain system setup jobs, it is required to create folders in the file system that the dispatcher can access and configure the package constants of package com.sap.rds.idm.mass.administration accordingly (see section 3.1.3 SettingIDMBEPackageConstants).  
 1. Create a folder in your file system for file downloads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\DOWNLOAD_)
 2. Create a folder in your file system for file uploads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\UPLOAD_)
 3. Create a folder to store mail attachments temporarily (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\TEMP_)
@@ -784,7 +784,7 @@ Be aware of the different syntax of file system paths on Windows and UNIX based 
 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158780184-becd1cc6-c24d-489a-a31d-224fcf330741.png)   
 Other sub folders might be required later, if custom mass administration jobs are created for other entry types (more about custom mass administration jobs in section.   
-Setting IDM RDS Package Constants.
+Setting IDM BE Package Constants.
 
 
 ### 3.2.4 The Script sapc_sendNotification  
@@ -809,7 +809,7 @@ Notification templates can be maintained in the Monitoring and Administration in
 Own notification templates can be created as well if this is required. The context variable #MSG_TEMPLATE needs to be set to the name of the template (example: uSetContextVar("#MSG_TEMPLATE", "SAPC Report Result");). A detailed example of the adaption of notification templates and the usage of its context variables can be found here: http://scn.sap.com/community/idm/blog/2014/03/06/using-the-assignment-notification-template-for-non-assignment-messages.
 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158781197-07eedcc3-08b6-4f0f-920b-8560553cfd9c.png)      
-The notification context variable PAR_SAPC_PASSWORD can also be used in standard notification templates, if the password reset has been initialized by the RDS process of package com.sap.rds.forms.default.  
+The notification context variable PAR_SAPC_PASSWORD can also be used in standard notification templates, if the password reset has been initialized by the BE process of package com.sap.rds.forms.default.  
 
 ### 3.2.6 Job Error Handler  
 The Job error handler is a script that is writing job errors only into a file that will not be reset automatically on every job execution. The file name is _SAPC_Error_Log.txt_ and it is located in the runtime folder of the job (%$ddm.ddmpath%).
@@ -831,10 +831,10 @@ After the completion of a job, a notification can be send to an administrator us
 In order to activate the notification on job results, link the script _sapc_sendJobLog_ of package _com.sap.rds.idm.core_ into the scripts of your job. Copy the pass SAPC Send Final Job Error Mail from job _SAPC Send Final Job Error Mail_ of package _com.sap.rds.idm.core_ at the end of the job to be monitored and remove the prefix Copy of.  
 
 ### 3.2.8 SAP PF Notifications  
-The standard notifications of the SAP Provisioning Framework can be used and might be combined with the IDM RDS package notification for the Password Reset scenario.
+The standard notifications of the SAP Provisioning Framework can be used and might be combined with the IDM BE package notification for the Password Reset scenario.
 An overview about the SAP IDM standard notifications is available at the following link:
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/66/b9be6cac10458b8bd5aeaae1ef276f/content.htm?frameset=/en/b0/7ffcc98fc24bb4aa7079da64754126/frameset.htm[NICHT MEHR GÜLTIG]
-When you are using the RDS notifications you should disable the respective standard notification (_NOTIFYEVENT_PASSWORD_CHANGED_ --> _PF Changed password notification_).  
+When you are using the BE notifications you should disable the respective standard notification (_NOTIFYEVENT_PASSWORD_CHANGED_ --> _PF Changed password notification_).  
 
 
 
@@ -889,7 +889,7 @@ To use SAP SuccessFactors as your source system please follow the configuration 
 https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/bc7c98740824425494df38ec8a428e97.html    
 
 ## 4.6 Text File Based Upload  
-If you want to use a text file as the source of user / identity information (for instance based on the file extract from another system that cannot easily be integrated directly with SAP IDM) you can either use and adapt the already existing IDM RDS mass administration job SAPC Identity Upload – Creation or you have to create the respective upload job(s) yourself.   
+If you want to use a text file as the source of user / identity information (for instance based on the file extract from another system that cannot easily be integrated directly with SAP IDM) you can either use and adapt the already existing IDM BE  mass administration job SAPC Identity Upload – Creation or you have to create the respective upload job(s) yourself.   
 
 
 
@@ -920,7 +920,7 @@ Certain information will be stored globally (repository independent) but might d
 The _Initial Load_ job has been designed to be executed once only. If it is required to synchronize information from the backend system into SAP IDM more than once or regularly, the _Update Job_ needs to be utilized.  
 
 * ![Leuchte](https://user-images.githubusercontent.com/92148547/158785474-aa9ed253-c72c-44f2-b055-a3b356eabcd9.png)  
-It is possible that the _Initial Load_ job needs to be adapted. If this is required, it is recommended to create a copy of the job in a custom package. In order to be able to copy the job to your custom package it is required to check out the RDS package where the job needs to be copied from. Nevertheless, that checkout can be reverted by choosing the option _Revert Package_ from the context menu of the package after the job has been copied.  
+It is possible that the _Initial Load_ job needs to be adapted. If this is required, it is recommended to create a copy of the job in a custom package. In order to be able to copy the job to your custom package it is required to check out the BE package where the job needs to be copied from. Nevertheless, that checkout can be reverted by choosing the option _Revert Package_ from the context menu of the package after the job has been copied.  
 
 ![Bild Seite 34](https://user-images.githubusercontent.com/92148547/158785911-20b3230e-3575-4d2f-b43a-f2632e9dc90e.png)  
               **Figure 9 - Reverting a Package**  
@@ -958,10 +958,10 @@ The system privilege, which is created by the Initial Load job is holding a refe
 You can either include a list of attributes by using the _script sap_core_setPrivilegeModifyTriggerAttributes_, or you can exclude a list of attributes by using the script _sap_core_setPrivilegeModifyTriggerIgnoreAttributes_.
 A good approach is to use as few as possible to avoid unnecessary events being triggered in the system.  
 
-An overview about the system specific attributes of the IDM RDS package and a copy and configuration template for each supported repository type can be found in document _IDM_RDS_List of system specific attributes.xlsx_ available in IDM RDS package folder “_Examples_”.  
+An overview about the system specific attributes of the IDM BE package and a copy and configuration template for each supported repository type can be found in document _IDM_RDS_List of system specific attributes.xlsx_ available in IDM BE package folder “_Examples_”.  
 
 ### 5.1.5 Handling of System Specific Attributes  
-The IDM RDS package supports the handling of system specific attributes for each connected backend system. This means that you can have a global attribute value for a given attribute and a system specific attribute value for the same attribute.
+The IDM BE package supports the handling of system specific attributes for each connected backend system. This means that you can have a global attribute value for a given attribute and a system specific attribute value for the same attribute.
 A good example for this logic is the validity and the lock status of a user:  
 * The user can have a global validity like this:  
   *  Valid from (MX_VALIDFROM):		01.01.2016    
@@ -986,7 +986,7 @@ What happens if global attribute values are changed in SAP IDM?
 * How to configure this eventing is described in chapter 3.1.9 - Enable Attribute Eventing   
 
 The system specific attributes are created by the Initial Load job for each repository.
-The list of system specific attributes that are created and supported by the standard IDM RDS package configuration are described in document IDM_RDS_List of system specific attributes.xlsx provided in IDM RDS Package folder “Examples”.
+The list of system specific attributes that are created and supported by the standard IDM BE package configuration are described in document IDM_RDS_List of system specific attributes.xlsx provided in IDM BE Package folder “Examples”.
 
 ## 5.2 Connecting an SAP AS ABAP System
 ### 5.2.1 General Information 
@@ -1088,7 +1088,7 @@ https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94c
 5. Click _OK_.   
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that are required to be maintained are described here (sections about repository constants):      
 https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/7284c85afb9d457db6c89df0569dd4c4.html      
-7. Maintain additional (RDS specific) information as described in the table below:   
+7. Maintain additional (BE specific) information as described in the table below:   
 <table>
 <tbody>
 <tr style="height: 23px;">
@@ -1267,7 +1267,7 @@ https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94c
 5. Click _OK_.
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):      
 https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/f5b72224836b41d19a70d99adf498cac.html    
-7. Maintain additional (RDS specific) information as described in the table below:     
+7. Maintain additional (BE specific) information as described in the table below:     
 <table>
 <tbody>
 <tr>
@@ -1431,7 +1431,7 @@ https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/047fbe491
 * ![Ausrufezeichen](https://user-images.githubusercontent.com/101656115/158965343-929396f9-4f8e-4f39-aced-4629c70c8692.png)  
 Please make sure to enter the user name (in SAP IDM configuration) to be used for the connection to the SAP HANA system in the same syntax (such as lower and uppercase) as created in the SAP HANA system.   
 
-7. Maintain additional (RDS specific) information as described in the table below:  
+7. Maintain additional (BE specific) information as described in the table below:  
 
 <table>
 <tbody>
@@ -1537,7 +1537,7 @@ https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/d29616b7c
 Usage of GUID to provision data:   
 * The SAP IDM standard product is using the dn (distinguishedName) of a given object (user or group) to uniquely identify it in the Active Directory or LDS  
   *  This has one major disadvantage: if the object is moved within the Active Directory or LDS it cannot be identified and provisioned by SAP IDM anymore  
-* The IDM RDS package connector for Active Directory and LDS supports the usage of the GUID (which remains the same for the whole lifetime of an object)  
+* The IDM BE package connector for Active Directory and LDS supports the usage of the GUID (which remains the same for the whole lifetime of an object)  
 * Example:    
   *  dn: cn=IDM_TEST02,OU=Users,DC=sectest,DC=mycompany,DC=com  
   *  GUID: 91390352-3e4b-4d2c-a263-743484e60709
@@ -1566,7 +1566,7 @@ https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94c
 5. Click _OK_.  
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):    
 https://help.sap.com/viewer/a5d3eaaab562431388ed9d2d5edd1af7/7.2/en-US/d8032660e11849978a2ba2675b5dd719.html       
-7. Maintain additional (RDS specific) information as described in the table below:
+7. Maintain additional (BE specific) information as described in the table below:
 
 
 <table>
@@ -1903,7 +1903,7 @@ https://help.sap.com/viewer/9c022a8638354ec9b0f77102cad72b11/8.0/en-US/9da17e94c
 5. Click _OK_.
 6. Select the repository created by you in the upper table and set the connection information in the table in the bottom of the page. Necessary information that is required to be maintained is described here (sections about repository constants):      
 http://help.sap.com/saphelp_nwidmic_80/helpdata/en/f5/b72224836b41d19a70d99adf498cac/content.htm    
-7. Maintain additional (RDS specific) information as described in the table below:     
+7. Maintain additional (BE specific) information as described in the table below:     
 <table>
 <tbody>
 <tr>
@@ -2004,8 +2004,8 @@ It is mandatory to schedule those jobs for every repository. Follow the instruct
 Details about the handling of approval workflows of the SAP IDM product can be found at:    
 https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/2e1a24b0cde9419bbc448a184edcdfcc.html     
 
-## 6.1 Approval Workflows of IDM RDS Package  
-The following default approval workflows are available as part of the IDM RDS Package (contained in package _com.sap.rds.idm.approval_):   
+## 6.1 Approval Workflows of IDM BE Package  
+The following default approval workflows are available as part of the IDM BE Package (contained in package _com.sap.rds.idm.approval_):   
 * 1 step – Manager Approval
 * 2 step – Manager and Role Approver Approval 
 * 2 step – Manager and Role Member Approval
@@ -2018,7 +2018,7 @@ The role member scenario can be used in a flexible way for use cases such as:
 
 The role member scenario is limited to one dedicated role that has to be configured in package constant _SAPC_APPROVAL_ROLE_.    
 Each approval step has a default escalation route defined.   
-The IDM RDS approval workflows are using the standard IDM mail templates for approval related E-Mails.   
+The IDM BE approval workflows are using the standard IDM mail templates for approval related E-Mails.   
 
 ## 6.2 Required Master Data for Approval Workflows
 In the table below you can find an overview about the required SAP IDM master data for each approval step:   
@@ -2052,7 +2052,7 @@ To enable the approval workflow for a given privilege or business role you have 
 * Start the form _Modify Privilege Details_ or _Modify Business Role_
 * Go to tab Member Events
 * Depending on your use case set the validate tasks according to your requirements   
-  *  To find the RDS workflow tasks you can search for “_approval_”
+  *  To find the BE workflow tasks you can search for “_approval_”
   *  Validate Add Task
   *  Validate Remove Task
   *  Validate Modify Validity Task   
@@ -2090,7 +2090,7 @@ https://help.sap.com/viewer/4773a9ae1296411a9d5c24873a8d418c/8.0/en-US/a8554eb98
 
 # 7 Further Configuration Details  
 ## 7.1 Script sapc_localStandardScriptsContainer   
-Mainly caused by product limitations in the early version(s) of SAP IDM 8.0 it was necessary to collect certain SAP standard scripts in one container script to enable the IDM RDS delivery.   
+Mainly caused by product limitations in the early version(s) of SAP IDM 8.0 it was necessary to collect certain SAP standard scripts in one container script to enable the IDM BE delivery.   
 
 In the below table you can find an overview about the scripts contained in this container script.   
 
@@ -2237,7 +2237,7 @@ In the below table you can find an overview about the scripts contained in this 
 In case the respective SAP standard script is changed and will be updated by a patch it is necessary to check and update the same script within _sapc_localStandardScriptsContainer_ as well.   
 
 ## 7.2 Configuration of System Specific Attributes  
-By default delivery the IDM RDS package is configured to have system specific attributes that depend on values and attribute events of global attributes.  
+By default delivery the IDM BE package is configured to have system specific attributes that depend on values and attribute events of global attributes.  
 This means once the global attribute value is changed in SAP IDM the respective system specific attributes are updated as well.  
 The list of supported attributes is configured in package constant _SAPC_SYSTEM_SPECIFIC_ATTRIBUTES_ of package _com.sap.rds.idm.core_. The default value of this constant is:   
 * MX_VALIDFROM;MX_VALIDTO;MX_ENCRYPTED_PASSWORD;MX_PASSWORD_DISABLED       
@@ -2329,7 +2329,7 @@ If needed you have to manually adapt the list of legal attribute values for this
 
 
 # 8 Mass Administration Jobs 
-In comparison to previous RDS versions, the approach of mass administration jobs has been changed.     
+In comparison to previous BE versions, the approach of mass administration jobs has been changed.     
 The major change is, that the jobs are not executed from the administration UI (_/idm/admin_) anymore, but from the manage UI (_/idm_) as a request (entry type _SAPC Request_). The user creating the request in the UI is stored inside the request as well as the uploaded file. This adds transparency to the performed operations, as the information who made the upload is stored not only on the request object but also on the changed objects itself.    
 Furthermore, the execution status and further status information is stored on the request objects (described in detail in the sections below). This assures that a job cannot be executed in parallel which prevents unpredictable and unwanted side effects and allows the user to troubleshoot job execution errors directly from the request object.    
 
@@ -2529,7 +2529,7 @@ Details about the transport of SAP IDM configurations from the DEVELOPMENT syste
         
 
 ## 10.1 Considerations Regarding System Specific Attributes
-The IDM RDS package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
+The IDM BE package provides functionality for system specific attribute values. Those attribute values are stored in specific attributes (for each connected backend system) that are typically different between the different SAP IDM landscapes or systems.   
 When you want to export your Identity Store schema and import it into another SAP IDM system you have to consider the system specific attributes. If those attributes differ between the SAP IDM systems you should perform a manual cleanup / correction of the SAP IDM export file(s) and remove all the attributes that should not be part of the export / import process. The main reason for this manual interaction is that currently it is not possible to limit the export to certain attributes only.   
 It is recommended to import the package _com.sap.rds.idm.forms.systemspecific_ directly into each SAP IDM system. This package is usually not transported but directly imported. After the import you perform a manual configuration of the required attributes per each landscape.   
 
