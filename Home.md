@@ -964,14 +964,14 @@ An overview about the system specific attributes of the IDM BE package and a cop
 The IDM BE package supports the handling of system specific attributes for each connected backend system. This means that you can have a global attribute value for a given attribute and a system specific attribute value for the same attribute.
 A good example for this logic is the validity and the lock status of a user:  
 * The user can have a global validity like this:  
-  *  Valid from (MX_VALIDFROM):		01.01.2016    
-  *  Valid to (MX_VALIDTO):		31.12.2020    
+  *  Valid from (MX_VALIDFROM):		01.01.2022    
+  *  Valid to (MX_VALIDTO):		31.12.2026    
   *  Lock status (MX_LOCKED):		unlocked     
 
 * But for one special consolidation system the user has to be locked and limited for a given time period; to support such use cases the system specific attributes can be used. Let’s say the consolidation system is called BST100 and the system specific attributes for this system can have the following values:  
-  *  Valid From BST100:	01.01.2016  
+  *  Valid From BST100:	01.01.2022  
      *  Attribute Name: SAPC_IDEN_REP_VALIDFROM_BST100  
-  *  Valid To BST100:		31.05.2016    
+  *  Valid To BST100:		31.05.2022    
      *  Attribute Name: SAPC_IDEN_REP_VALIDTO_BST100       
   *  Lock status BST100:	locked    
      *  Attribute Name: SAPC_IDEN_REP_DISABLED_BST100     
