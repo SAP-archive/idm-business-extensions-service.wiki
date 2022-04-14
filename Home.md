@@ -410,12 +410,12 @@ Execute the job _SAPC_CreateMinimumData_ to create basic data required for next 
 The result of the job is:
 * UI from access privileges for the config item related forms are created. 
 
-Execute the job _SAPC - Create Minimum Data_ to create basic data required for next steps. 
-6. Copy the file _SAPC_Form_Privileges.csv_ from the BE templates folder to the _UPLOAD_ folder created in step 3.1.2.
-7. Go to the Monitoring and Administration Interface (http(s)://[host]:[port]/idm/admin) and chose tab _System Configuration_.
-8. In the left hand pane select _Packages_ and search for package _com.sap.rds.idm.system.administration_.
-9. In the lower section of the page select the tab _Jobs_.
-10. Select job _SAPC Create Minimum Data_ from the table shown in the left panel of the lower section, check that the dispatcher settings for the job are fine and run the job by clicking _Run Now_ from the information section.
+Execute the job _SAPC - Create Minimum Data_ to create basic data required for next steps.   
+6. Copy the file _SAPC_Form_Privileges.csv_ from the BE templates folder to the _UPLOAD_ folder created in step 3.1.2.   
+7. Go to the Monitoring and Administration Interface (http(s)://[host]:[port]/idm/admin) and chose tab _System Configuration_.  
+8. In the left hand pane select _Packages_ and search for package _com.sap.rds.idm.system.administration_.   
+9. In the lower section of the page select the tab _Jobs_.   
+10. Select job _SAPC Create Minimum Data_ from the table shown in the left panel of the lower section, check that the dispatcher settings for the job are fine and run the job by clicking _Run Now_ from the information section.   
 
 ![Bild Seite 16](https://user-images.githubusercontent.com/92148547/158594442-9b803adf-1c02-486a-a943-5939c6b799c2.png)   
 **Figure 5 - Run Job from Admin UI**  
