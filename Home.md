@@ -447,7 +447,7 @@ Execute the job SAPC – Upload Default Translation Texts for System Spec Attrib
 With SP2 for RDS for SAP IDM 8.0 the mass administration jobs have to be started as requests (SAPC Request) from the IDM UI. In order to proceed with the configuration, an initial load job has to be executed.
 1. Navigate to the jobs of the package _com.sap.rds.idm.mass.administration_ as shown in Figure 4 - Run Job from Admin UI.
 2. Select the job _SAPC Setup Mass Operations_ and click _Run Now_.
-3. heck the job log for potential issues.
+3. Check the job log for potential issues.
 
 **Import Notification Templates**    
 The notification templates of the IdM Business Extensions Service are supposed to be imported with the core package. Nevertheless, sometimes this import does not work as expected. Please check in the IdM Administration UI, whether the SAPC-Template class exist, and the templates are imported before executing the following steps. If the class and the templates are there already, please skip the following steps.
