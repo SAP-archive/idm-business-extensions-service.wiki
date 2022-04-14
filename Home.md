@@ -435,8 +435,9 @@ In order to set translation texts for attributes created in the schema only at r
 
 ![Leuchte](https://user-images.githubusercontent.com/92148547/158595590-dc99a76d-d716-4ac9-b266-7d51b135c263.png)  
 The translation texts can be adapted in the file mentioned below before being uploaded into the database. 
+Execute the job SAPC – Upload Default Translation Texts for System Spec Attributes in order to have language translation templates in the database, which will be used later when the systems are connected.    
 
-Execute the job SAPC – Upload Default Translation Texts for System Spec Attributes in order to have language translation templates in the database, which will be used later when the systems are connected.
+
 1. Copy the file _SAPC_Translations_Upload_SystemSpecificAttributes.csv_ from the templates delivered with the BE to the folder [your upload]\TRANSLATION and adapt it if necessary (for example if further languages are required).
 2. Navigate to the jobs of the package _com.sap.rds.idm.system.administration_ as shown in Figure 4 - Run Job from Admin UI.
 3. Select the job _SAPC Upload Default Translation Texts for System Spec Attributes_ and click _Run Now_.
