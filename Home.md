@@ -573,7 +573,7 @@ Follow the steps below to perform those changes.
 **GRANT select on SAPC_LINK_EXT_HYBRID TO [your db prefix]_rt_role**  
 **GRANT select on idmv_packages TO [your db prefix]_rt_role**  
 **GRANT execute on sapc_mxp_xadd_link_audit TO [your db prefix]_rt_role**  
-**grant select on mcv_syslog_ext to [your db prefix] _rt_role**
+**GRANT select on mcv_syslog_ext TO [your db prefix] _rt_role**
 5. Verify that the code was executed without errors. 
 
 **In case of Oracle or IBM DB2:**
@@ -584,7 +584,7 @@ Execute the following SQL code:
 **GRANT select on SAPC_LINK_EXT_HYBRID TO [your db prefix]_rt_role;**  
 **GRANT select on idmv_packages TO [your db prefix]_rt_role;**  
 **GRANT execute on sapc_mxp_xadd_link_audit TO [your db prefix]_rt_role;**  
-**grant select on mcv_syslog_ext to [your db prefix] _rt_role**  
+**GRANT select on mcv_syslog_ext TO [your db prefix] _rt_role**  
 **COMMIT;**  
 3. Verify that the code was executed without errors.
 
