@@ -2428,6 +2428,11 @@ Customers can utilize the mass administration logic of IdM Business Extensions f
 <td>&nbsp;sapc_getMskeyvalueFromMSKEY</td>
 <td>*&nbsp;</td>
 </tr>
+<tr>
+<td>&nbsp;com.sap.rds.idm.mass.administration</td>
+<td>&nbsp;sapc_getFolderNameFromActivityText</td>
+<td>*&nbsp;</td>
+</tr>
 </tbody>
 </table>  
 * only required for download jobs (jobs where data from IDM DB is downloaded)   
