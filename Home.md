@@ -762,32 +762,6 @@ The option _List entries on Load_ can lead to negative performance impacts, espe
 The _Status Filter_ setting allows you to see assignments that are not in status OK (for example pending and failed assignments). It might be confusing for the end user to not see them, for example if they want to apply for a role that they don’t see (because the state is pending) but can also not request because they are requested already. Thus why it is recommended to set the _Status Filter_ always to _All_, on all reference attributes used.
 
 
-### 3.2.3 Initial Configuration of Folder Structure  
-
-To be able to execute mass administration jobs and certain system setup jobs, it is required to create folders in the file system that the dispatcher can access and configure the package constants of package com.sap.rds.idm.mass.administration accordingly (see section 3.1.3 SettingIDMBEPackageConstants).  
-1. Create a folder in your file system for file downloads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\DOWNLOAD_)
-2. Create a folder in your file system for file uploads (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\UPLOAD_)
-3. Create a folder to store mail attachments temporarily (either on the SAP Identitiy Management server directly, or as a network share that is accessible from the SAP Identitiy Management server) (for example, _D:\IDM_WORKAREA\TEMP_)
-4. Create the necessary folder structure as shown on figure Figure 3 - Folder Structure on File  below (for example, _D:\IDM_WORKAREA\DOWNLOAD\IDENTITY_). Necessary folders are:
-
-![Bild Seite 27-1](https://user-images.githubusercontent.com/92148547/158779988-846f2d19-c372-42bf-a579-18158ec0de26.PNG)  
-
-
-![Bild Seite 13](https://user-images.githubusercontent.com/92148547/158780018-3aa8da86-b7da-43ec-86b6-1b97a91d986f.png)  
-**Figure 3 - Folder Structure on File System**  
-
-![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158780101-c05b5945-2f47-40d5-af35-108ea3d57061.png)   
-The operating system user in which name the dispatchers are executed, needs to have full access to those folders in order to create, manipulate or read files (for example the windows system user of the system the dispatchers are running on).
-
-![Ausrufezeichen](https://user-images.githubusercontent.com/92148547/158780101-c05b5945-2f47-40d5-af35-108ea3d57061.png)    
-Be aware of the different syntax of file system paths on Windows and UNIX based systems.  
-
-
-![Leuchte](https://user-images.githubusercontent.com/92148547/158780184-becd1cc6-c24d-489a-a31d-224fcf330741.png)   
-Other sub folders might be required later, if custom mass administration jobs are created for other entry types (more about custom mass administration jobs in section.   
-Setting IDM BE Package Constants.
-
-
 ### 3.2.4 The Script sapc_sendNotification  
 
 The script sapc_sendNotification (content of the package _com.sap.rds.idm.core_) is an enhanced version of the script _sap_sendNotification_ of the standard notification package. The enhancements are:  
